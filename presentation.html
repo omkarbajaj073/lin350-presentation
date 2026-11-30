@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIN 350 Final Project — Presentation</title>
+<!--
+  HOW TO USE
+  ----------
+  Open this file in any browser (works offline, no internet needed).
+
+  Keys:  → / Space / PageDown  next slide
+         ← / PageUp            previous slide
+         Home / End            first / last slide
+         N                     toggle speaker notes + 5-minute timer
+         T                     reset timer
+         F                     fullscreen
+
+  Print to PDF (Cmd+P, landscape, margins "None", background graphics on) gives one slide per page.
+
+  ADDING A SLIDE: copy any <section class="slide ..."> block. Layout classes:
+    layout-title    title slide
+    layout-bullets  heading + big bullet points
+    layout-split    text on the left, image/figure on the right
+    layout-comic    one big 2:1 comic strip + caption
+    layout-cards    heading + 3 cards in a row
+    layout-quote    one big statement or quote
+    layout-end      sources + "Questions?"
+  Anything inside <span class="todo">…</span> shows as a highlighted placeholder.
+  Speaker notes go in <aside class="notes">…</aside> inside each slide (hidden from the slide itself).
+-->
+<style>
+  :root {
+    --paper: #FBF7F0;
+    --paper-2: #F3ECE0;
+    --ink: #1B2A41;
+    --muted: #556070;
+    --teal: #0E7C86;        /* sound / implant */
+    --teal-soft: #D6ECEC;
+    --coral: #B9472A;       /* sign / hands (text-safe shade) */
+    --coral-bright: #E0603A;
+    --coral-soft: #F8E1D8;
+    --line: #D9D0C1;
+    --font: "Avenir Next", "Avenir", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    --font-display: "Avenir Next", "Avenir", "Segoe UI", system-ui, sans-serif;
+    --w: 1280px;
+    --h: 720px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #1d2430;
+    color: var(--ink);
+    font-family: var(--font);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- stage & scaling ---------- */
+  .viewport {
+    position: fixed; inset: 0;
+    display: grid; place-items: center;
+  }
+  .deck {
+    position: relative;
+    width: var(--w); height: var(--h);
+    transform: scale(var(--scale, 1));
+    transform-origin: center center;
+    flex-shrink: 0;
+  }
+  .slide {
+    position: absolute; inset: 0;
+    background: var(--paper);
+    padding: 64px 88px 64px;
+    display: flex; flex-direction: column;
+    opacity: 0; visibility: hidden;
+    transition: opacity .25s ease, visibility .25s;
+    overflow: hidden;
+  }
+  .slide.active { opacity: 1; visibility: visible; }
+  .slide { isolation: isolate; }
+
+  /* faint ear + cochlear implant drawn behind every slide (injected by script) */
+  .bg-ear {
+    position: absolute; z-index: -1; pointer-events: none;
+    right: 20px; top: 40px; height: 660px; width: auto; aspect-ratio: 520 / 540;
+    opacity: .07;
+  }
+  @media (prefers-reduced-motion: reduce) { .slide { transition: none; } }
+
+  /* ---------- shared slide chrome ---------- */
+
+  .kicker {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-size: 17px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 14px;
+  }
+  .kicker .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--teal); }
+  h1, h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: -.015em; line-height: 1.08; }
+  h1 { font-size: 66px; }
+  h2 { font-size: 50px; margin-bottom: 36px; max-width: 26ch; }
+  p, li { font-size: 28px; line-height: 1.4; }
+  .lede { font-size: 30px; color: var(--muted); max-width: 34ch; }
+  strong { font-weight: 700; }
+  .hl-teal  { color: var(--teal); }
+  .hl-coral { color: var(--coral); }
+
+  .todo {
+    background: repeating-linear-gradient(-45deg, #FFF3C4 0 10px, #FFEBA3 10px 20px);
+    color: #6B5500;
+    border-radius: 6px;
+    padding: 0 .3em;
+    font-style: italic;
+    box-decoration-break: clone; -webkit-box-decoration-break: clone;
+  }
+
+  .notes { display: none; }
+
+  /* ---------- bullets ---------- */
+  ul.points { list-style: none; display: grid; gap: 26px; max-width: 980px; }
+  ul.points li { position: relative; padding-left: 48px; }
+  ul.points li::before {
+    content: ""; position: absolute; left: 0; top: calc(.7em - 11px);
+    width: 22px; height: 22px; border-radius: 50%;
+    border: 4px solid var(--teal);
+  }
+  ul.points li.sign::before { border-color: var(--coral-bright); background: var(--coral-soft); }
+  ul.points .sub { display: block; font-size: 23px; color: var(--muted); margin-top: 4px; }
+
+  /* ---------- split ---------- */
+  .split { flex: 1; display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; min-height: 0; }
+  .split h2 { margin-bottom: 24px; }
+  .split ul.points { gap: 18px; }
+  .split ul.points li { font-size: 25px; }
+
+  .figure {
+    height: 100%; max-height: 520px;
+    display: flex; flex-direction: column; gap: 10px; min-height: 0;
+  }
+  .figure img { width: 100%; height: 100%; object-fit: contain; border-radius: 12px; border: 3px solid var(--ink); background: #fff; min-height: 0; }
+  .figure figcaption { font-size: 17px; color: var(--muted); }
+  .placeholder {
+    flex: 1; border: 3px dashed var(--line); border-radius: 16px;
+    display: grid; place-items: center; text-align: center;
+    color: var(--muted); font-size: 22px; background: var(--paper-2);
+    padding: 24px;
+  }
+
+  /* ---------- comic (full-width 2:1 strip + caption) ---------- */
+  .comic { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 12px; margin-top: 4px; }
+  .comic-frame { flex: 1; min-height: 0; display: flex; justify-content: center; }
+  .comic-frame > * { flex: 0 0 auto; height: 100%; aspect-ratio: 2 / 1; max-width: 100%; }
+  .comic-frame img { object-fit: contain; border: 3px solid var(--ink); border-radius: 12px; background: #fff; }
+  .comic figcaption { text-align: center; font-size: 20px; color: var(--muted); }
+
+  /* ---------- cards ---------- */
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; flex: 1; align-content: start; }
+  .card {
+    background: #fff; border: 2px solid var(--line); border-radius: 20px;
+    padding: 28px 28px 30px; border-top: 8px solid var(--teal);
+  }
+  .card.sign { border-top-color: var(--coral-bright); }
+  .card h3 { font-size: 27px; margin-bottom: 12px; line-height: 1.2; }
+  .card p { font-size: 22px; color: var(--muted); line-height: 1.4; }
+  .card ul.helps { list-style: none; margin-top: 16px; padding-top: 14px; border-top: 1.5px solid var(--line); display: grid; gap: 10px; }
+  .card ul.helps li { font-size: 19px; line-height: 1.35; padding-left: 18px; position: relative; color: var(--ink); }
+  .card ul.helps li::before { content: ""; position: absolute; left: 0; top: .5em; width: 7px; height: 7px; border-radius: 50%; background: var(--teal); }
+  .card.sign ul.helps li::before { background: var(--coral-bright); }
+  .card .icon { font-size: 34px; margin-bottom: 10px; display: block; }
+
+  /* ---------- quote ---------- */
+  .layout-quote { justify-content: center; }
+  .layout-quote blockquote {
+    font-family: var(--font-display);
+    font-size: 48px; font-weight: 600; line-height: 1.25; letter-spacing: -.01em;
+    max-width: 24ch; position: relative; padding-left: 40px;
+    border-left: 10px solid var(--coral-bright);
+  }
+  .layout-quote .after { margin-top: 36px; padding-left: 50px; font-size: 26px; color: var(--muted); max-width: 46ch; }
+
+  /* ---------- end / sources ---------- */
+  .end { flex: 1; display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: center; }
+  .sources { list-style: none; display: grid; gap: 14px; }
+  .sources li { font-size: 19px; line-height: 1.4; padding-left: 20px; text-indent: -20px; color: var(--ink); }
+  .sources em { font-style: italic; }
+  .qa { text-align: center; }
+  .qa .big { font-size: 76px; font-weight: 700; letter-spacing: -.02em; }
+  .qa p { font-size: 24px; color: var(--muted); margin-top: 6px; }
+
+  /* ---------- title slide ---------- */
+  .layout-title { padding-top: 80px; }
+  .title-grid { flex: 1; display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; }
+  /* add class="fit" to a heading to shrink it just enough to stay on one line */
+  .fit { white-space: nowrap; max-width: none; }
+  .layout-title h1 { font-size: 84px; line-height: 1.02; }
+  .layout-title .kicker { font-size: 13px; letter-spacing: .08em; white-space: nowrap; }
+  .layout-title .lede { margin-top: 22px; }
+  .byline { margin-top: 40px; font-size: 22px; color: var(--muted); line-height: 1.5; }
+  .byline strong { color: var(--ink); }
+
+  /* speech bubbles — the comic's visual idea: garbled speech vs. clear sign */
+  .bubbles { display: grid; gap: 34px; justify-items: start; }
+  .bubble-wrap { display: grid; gap: 32px; }
+  .bubble {
+    position: relative; background: #fff;
+    border: 4px solid var(--ink); border-radius: 30px;
+    padding: 22px 28px; min-width: 300px;
+  }
+  .bubble::after {         /* tail */
+    content: ""; position: absolute; left: 44px; bottom: -22px;
+    width: 26px; height: 26px; background: inherit;
+    border-right: inherit; border-bottom: inherit;
+    transform: skewY(40deg) rotate(45deg);
+    border-bottom-right-radius: 4px;
+  }
+  .bubble.garbled { border-style: dashed; border-color: var(--muted); }
+  .bubble.garbled .bars { display: grid; gap: 10px; }
+  .bubble.garbled .bars span { display: block; height: 14px; border-radius: 7px; background: #C9C2B6; }
+  .bubble.garbled .bars span:nth-child(1) { width: 88%; }
+  .bubble.garbled .bars span:nth-child(2) { width: 64%; background: repeating-linear-gradient(90deg, #C9C2B6 0 34px, transparent 34px 48px); }
+  .bubble.garbled .bars span:nth-child(3) { width: 76%; background: repeating-linear-gradient(90deg, #C9C2B6 0 18px, transparent 18px 30px); }
+  .bubble.clear { border-color: var(--coral-bright); margin-left: 80px; }
+  .bubble.clear::after { left: auto; right: 44px; transform: skewY(-40deg) rotate(-45deg) scaleX(-1); }
+  .bubble.clear p { font-size: 24px; font-weight: 600; white-space: nowrap; }
+  .bubble-label { font-size: 16px; color: var(--muted); letter-spacing: .04em; padding-left: 6px; }
+  .bubble-wrap.right .bubble-label { padding-left: 86px; }
+
+  .wave { position: absolute; left: 0; right: 0; bottom: 70px; width: 100%; height: 60px; pointer-events: none; }
+
+  /* ---------- progress / controls / notes (outside the slide) ---------- */
+  .progress { position: fixed; top: 0; left: 0; height: 4px; background: var(--teal); width: 0; transition: width .25s; z-index: 10; }
+  .controls {
+    position: fixed; right: 16px; bottom: 16px; display: flex; gap: 8px; z-index: 10;
+    opacity: .0; transition: opacity .2s;
+  }
+  body:hover .controls, .controls:focus-within { opacity: .85; }
+  .controls button {
+    font: 600 14px var(--font); color: var(--ink); background: var(--paper);
+    border: 0; border-radius: 8px; padding: 8px 12px; cursor: pointer;
+  }
+  .controls button:focus-visible { outline: 3px solid var(--coral-bright); outline-offset: 2px; }
+
+  .notes-panel {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    max-height: 38vh; overflow: auto;
+    background: #10161f; color: #E8ECF1; border-top: 3px solid var(--teal);
+    padding: 16px 28px 22px; font-size: 18px; line-height: 1.5;
+    display: none;
+  }
+  body.show-notes .notes-panel { display: block; }
+  .notes-panel .bar { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; font-size: 14px; color: #9AA6B5; letter-spacing: .06em; text-transform: uppercase; }
+  .notes-panel .timer { font: 700 22px var(--font); font-variant-numeric: tabular-nums; color: #7FD3D9; letter-spacing: 0; }
+  .notes-panel .timer.over { color: #FF9A7A; }
+  .notes-panel ul { padding-left: 22px; }
+  .notes-panel li { font-size: 18px; }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* ---------- print: one slide per page ---------- */
+  @media print {
+    @page { size: 1280px 720px; margin: 0; }
+    body { background: none; overflow: visible; }
+    .viewport { position: static; display: block; }
+    .deck { transform: none !important; width: auto; height: auto; }
+    .slide { position: relative; width: var(--w); height: var(--h); opacity: 1; visibility: visible; page-break-after: always; break-after: page; }
+    .progress, .controls, .notes-panel { display: none !important; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" aria-hidden="true"></div>
+
+<!-- Background drawing: an outer ear with a behind-the-ear cochlear implant processor,
+     its ear hook, the cable, and the round transmitter coil that sits on the head. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="ear" viewBox="0 0 520 540">
+    <g stroke="#1B2A41" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <!-- outer ear (shaded) -->
+      <path fill="#556070" fill-opacity=".45" d="M128 158 C116 86 196 42 258 58 C322 74 344 150 324 222
+               C310 270 294 302 284 342 C274 384 262 424 222 444 C186 462 148 444 148 406
+               C148 380 168 366 172 346 C152 336 132 312 130 282 C128 240 136 200 128 158 Z"/>
+      <!-- inner helix rim -->
+      <path fill="none" d="M152 170 C150 112 210 86 256 96 C302 108 314 162 300 216 C290 256 272 290 264 322"/>
+      <!-- antihelix and its upper crus -->
+      <path fill="none" d="M282 162 C262 204 256 252 242 300 C232 332 212 352 196 362"/>
+      <path fill="none" d="M272 176 C242 160 206 166 186 188"/>
+      <!-- concha (bowl), darker -->
+      <path fill="#1B2A41" fill-opacity=".35" d="M176 228 C198 212 234 224 238 262 C242 302 216 332 190 330 C170 328 160 300 164 270 C166 250 168 236 176 228 Z"/>
+      <!-- ear canal -->
+      <ellipse cx="184" cy="292" rx="11" ry="16" fill="#1B2A41" stroke="none"/>
+      <!-- tragus -->
+      <path fill="none" d="M148 258 C132 274 132 306 156 320"/>
+      <!-- lobe crease -->
+      <path fill="none" d="M182 392 C196 404 214 402 226 390"/>
+    </g>
+
+    <!-- implant: ear hook over the top of the ear -->
+    <path d="M346 96 C334 46 280 30 246 60" fill="none" stroke="#1B2A41" stroke-width="16" stroke-linecap="round"/>
+    <path d="M346 96 C334 46 280 30 246 60" fill="none" stroke="#0E7C86" stroke-width="8" stroke-linecap="round"/>
+    <!-- implant: behind-the-ear processor -->
+    <path d="M346 98 C368 156 376 226 366 296" fill="none" stroke="#1B2A41" stroke-width="46" stroke-linecap="round"/>
+    <path d="M346 98 C368 156 376 226 366 296" fill="none" stroke="#0E7C86" stroke-width="36" stroke-linecap="round"/>
+    <circle cx="352" cy="132" r="5" fill="#1B2A41"/>
+    <circle cx="358" cy="154" r="5" fill="#1B2A41"/>
+    <!-- implant: cable up to the coil -->
+    <path d="M356 112 C390 70 406 116 418 122" fill="none" stroke="#1B2A41" stroke-width="6" stroke-linecap="round"/>
+    <!-- implant: transmitter coil + magnet on the head -->
+    <circle cx="460" cy="126" r="44" fill="#0E7C86" stroke="#1B2A41" stroke-width="6"/>
+    <circle cx="460" cy="126" r="16" fill="#1B2A41"/>
+  </symbol>
+</svg>
+
+<main class="viewport">
+  <div class="deck" id="deck" aria-roledescription="carousel" aria-label="Presentation slides">
+
+    <!-- ===================== 1. TITLE ===================== -->
+    <section class="slide layout-title">
+      <div class="title-grid">
+        <div>
+          <div class="kicker"><span class="dot"></span>Sign Languages and Signing Communities · Final Project</div>
+          <h1>DON'T WAIT AND SEE</h1>
+          <p class="lede">A comic strip about cochlear implants, sign language and language deprivation</p>
+          <p class="byline"><strong>Omkar Bajaj</strong></p>
+        </div>
+        <div class="bubbles">
+          <div class="bubble-wrap">
+            <div class="bubble garbled" role="img" aria-label="Speech bubble with scrambled, unreadable speech">
+              <div class="bars" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
+            <!-- <span class="bubble-label" aria-hidden="true">Speech, through an imperfect implant</span> -->
+          </div>
+          <div class="bubble-wrap right">
+            <div class="bubble clear">
+              <p>For the kids these days ... </p>
+            </div>
+            <span class="bubble-label">
+              <!-- Sign, coming through clearly -->
+            </span>
+          </div>
+        </div>
+      </div>
+      <!-- sound wave: steady on the left, breaking up toward the right (an imperfect signal) -->
+      <svg class="wave" viewBox="0 0 1280 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 30 Q 20 6 40 30 T 80 30 T 120 30 T 160 30 T 200 30 T 240 30 T 280 30 T 320 30 T 360 30 T 400 30 T 440 30 T 480 30"
+              fill="none" stroke="#0E7C86" stroke-width="3" stroke-linecap="round"/>
+        <path d="M480 30 Q 500 6 520 30 T 560 30 T 600 30 T 640 30 T 680 30 T 720 30 T 760 30 T 800 30"
+              fill="none" stroke="#0E7C86" stroke-width="3" stroke-linecap="round" stroke-dasharray="22 12" opacity=".7"/>
+        <path d="M800 30 Q 820 6 840 30 T 880 30 T 920 30 T 960 30 T 1000 30 T 1040 30 T 1080 30 T 1120 30 T 1160 30 T 1200 30 T 1240 30 T 1280 30"
+              fill="none" stroke="#0E7C86" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 18" opacity=".4"/>
+      </svg>
+      <aside class="notes">
+        <ul><li><span class="todo">Intro: name, the project in one sentence.</span></li></ul>
+      </aside>
+    </section>
+
+    <!-- ===================== 2. WHY THIS TOPIC ===================== -->
+    <section class="slide layout-bullets">
+      <div class="kicker"><span class="dot"></span>01 · About the thesis</div>
+      <h2 class="fit">Language acquisition after cochlear implants</h2>
+      <ul class="points">
+        <li>Cochlear implants are not perfect</li>
+        <li><a href="https://www.science.org/content/article/implants-can-help-deaf-kids-hear-many-still-struggle-spoken-language?referrer=https%3A%2F%2Fwww.google.com%2F">Recordings</a></li>
+        <li class="sign">Risk of language deprivation<span class="sub">Children with imperfect implants not exposed to sign languages</span></li>
+      </ul>
+      <aside class="notes">
+        <ul><li><span class="todo">What to say on this slide.</span></li></ul>
+      </aside>
+    </section>
+
+    <!-- ===================== 3. OVERVIEW OF CONTENT ===================== -->
+    <section class="slide layout-comic">
+      <div class="kicker"><span class="dot"></span>02 · Don't wait and see - the comic</div>
+      <figure class="comic">
+        <div class="comic-frame">
+          <!-- Swap the placeholder for: <img src="comic.png" alt="Describe the comic"> -->
+          <div class="placeholder">Comic strip goes here (2:1)</div>
+        </div>
+        <figcaption>Don't wait and see ... </figcaption>
+      </figure>
+      <aside class="notes">
+        <ul><li><span class="todo">What to say on this slide.</span></li></ul>
+      </aside>
+    </section>
+
+    <!-- ===================== 4. WHERE IT'S SHARED ===================== -->
+    <section class="slide layout-bullets">
+      <div class="kicker"><span class="dot"></span>03 · The audience</div>
+      <h2>Goals with this comic</h2>
+      <ul class="points">
+        <li>Audience<span class="sub">Anyone who would care to read it ... </span></li>
+        <li class="sign">Intended takeaways<span class="sub">Speech therapy useful, but it's not a replacement.<br/>Too much at stake to "wait and see"</span></li>
+      </ul>
+      <aside class="notes">
+        <ul><li><span class="todo">What to say on this slide.</span></li></ul>
+      </aside>
+    </section>
+
+    <!-- ===================== 5. ACCOMMODATIONS ===================== -->
+    <section class="slide layout-cards">
+      <div class="kicker"><span class="dot"></span>04 · Accessibility</div>
+      <h2>Accommodations in this work</h2>
+      <div class="cards">
+        <div class="card">
+          <span class="icon" aria-hidden="true">🖼️</span>
+          <h3>Alt text</h3>
+          <p>Hidden descriptions of each image for screen readers</p>
+          <ul class="helps">
+            <li>Blind and DeafBlind communities.</li>
+            <li>Low-vision screen reader users</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="icon" aria-hidden="true">📝</span>
+          <h3>Panel-by-panel description</h3>
+          <p>The whole story as text</p>
+          <ul class="helps">
+            <li>Screen reader users who want the content as a short story</li>
+            <li>Non-English audience - easier to translate this than comic</li>
+          </ul>
+        </div>
+        <div class="card sign">
+          <span class="icon" aria-hidden="true">🤟</span>
+          <h3>English translations of signs</h3>
+          <p>Every signed line, written out</p>
+          <ul class="helps">
+            <li>Hearing readers who don’t know ASL</li>
+            <li>Screen reader users - ASL can't be "read aloud"</li>
+          </ul>
+        </div>
+      </div>
+      <aside class="notes">
+        <ul>
+          <li><strong>Alt text:</strong> screen readers read it aloud in place of the image. DeafBlind people reading on a braille display can’t use the images or audio, so for a comic about Deaf kids the text is their only way in. Also covers images that don’t load on a slow connection.</li>
+          <li><strong>Panel-by-panel description:</strong> the whole story in one place instead of image by image. Helps people with cognitive or learning disabilities who find a busy comic layout hard to follow, and people who don’t read English well, since caption text can go through a translation tool and text inside an image usually can’t.</li>
+          <li><strong>Translations of signed lines:</strong> most of the audience is hearing and doesn’t know ASL, so without translations they’d miss the most important lines, including the bedtime “I love you.” A drawn handshape also can’t be read aloud by a screen reader.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- ===================== 6. REFLECTION ===================== -->
+    <section class="slide layout-quote">
+      <div class="kicker"><span class="dot"></span>05 · Reflection</div>
+      <blockquote>The greatest illusion of this world is the illusion of separation. Things you think are separate and different are actually one and the same. </blockquote>
+      <aside class="notes">
+        <ul><li><span class="todo">What to say on this slide.</span></li></ul>
+      </aside>
+    </section>
+
+    <!-- ===================== 7. SOURCES + Q&A ===================== -->
+    <section class="slide layout-end">
+      <div class="kicker"><span class="dot"></span>Sources</div>
+      <div class="end">
+        <ul class="sources">
+          <li>O’Grady, C. 2025. Implants can help deaf kids hear, but many still struggle with spoken language. <em>Science</em>.</li>
+          <li>Graphics in presentation and comic made with the help of Opus 5.5 :)</li>
+        </ul>
+        <div class="qa">
+          <div class="big">Thank you</div>
+        </div>
+      </div>
+      <aside class="notes">
+        <ul><li><span class="todo">2 minutes of Q&amp;A. Likely questions to prep for.</span></li></ul>
+      </aside>
+    </section>
+
+  </div>
+</main>
+
+<div class="controls">
+  <button type="button" id="prev" aria-label="Previous slide">←</button>
+  <button type="button" id="notesBtn" aria-label="Toggle speaker notes">Notes</button>
+  <button type="button" id="next" aria-label="Next slide">→</button>
+</div>
+
+<div class="notes-panel" aria-label="Speaker notes">
+  <div class="bar"><span id="notesTitle">Notes</span><span class="timer" id="timer">0:00</span></div>
+  <div id="notesBody"></div>
+</div>
+
+<div class="sr-only" aria-live="polite" id="announce"></div>
+
+<script>
+(() => {
+  const deck = document.getElementById('deck');
+  const slides = [...deck.querySelectorAll('.slide')];
+  const progress = document.querySelector('.progress');
+  const announce = document.getElementById('announce');
+  const notesBody = document.getElementById('notesBody');
+  const notesTitle = document.getElementById('notesTitle');
+  const timerEl = document.getElementById('timer');
+  const TIME_LIMIT = 5 * 60; // seconds
+  let i = 0;
+
+  slides.forEach((s, n) => {
+    s.insertAdjacentHTML('afterbegin',
+      '<svg class="bg-ear" aria-hidden="true" focusable="false"><use href="#ear"/></svg>');
+    s.setAttribute('aria-roledescription', 'slide');
+    s.setAttribute('aria-label', `${n + 1} of ${slides.length}`);
+    const num = s.querySelector('.footer .num');
+    if (num) num.textContent = `${n + 1} / ${slides.length}`;
+  });
+
+  function fit() {
+    const s = Math.min(innerWidth / 1280, innerHeight / 720);
+    deck.style.setProperty('--scale', s);
+  }
+
+  function go(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => {
+      s.classList.toggle('active', k === i);
+      s.setAttribute('aria-hidden', k === i ? 'false' : 'true');
+    });
+    progress.style.width = `${((i + 1) / slides.length) * 100}%`;
+    history.replaceState(null, '', `#${i + 1}`);
+    const kicker = slides[i].querySelector('.kicker, h1, h2');
+    announce.textContent = `Slide ${i + 1} of ${slides.length}${kicker ? ': ' + kicker.textContent.trim() : ''}`;
+    const notes = slides[i].querySelector('.notes');
+    notesBody.innerHTML = notes ? notes.innerHTML : '<em>No notes for this slide.</em>';
+    notesTitle.textContent = `Notes · slide ${i + 1} of ${slides.length}`;
+    if (i > 0) startTimer();
+  }
+
+  // timer: starts when you leave the title slide (or open notes)
+  let t0 = null, tick = null;
+  function startTimer() {
+    if (t0) return;
+    t0 = Date.now();
+    tick = setInterval(renderTimer, 500);
+  }
+  function resetTimer() { t0 = null; clearInterval(tick); timerEl.textContent = '0:00'; timerEl.classList.remove('over'); }
+  function renderTimer() {
+    const sec = Math.floor((Date.now() - t0) / 1000);
+    timerEl.textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')} / 5:00`;
+    timerEl.classList.toggle('over', sec >= TIME_LIMIT);
+  }
+
+  function toggleNotes() { document.body.classList.toggle('show-notes'); startTimer(); }
+
+  document.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    switch (e.key) {
+      case 'ArrowRight': case 'PageDown': case ' ': case 'Enter': e.preventDefault(); go(i + 1); break;
+      case 'ArrowLeft': case 'PageUp': case 'Backspace': e.preventDefault(); go(i - 1); break;
+      case 'Home': go(0); break;
+      case 'End': go(slides.length - 1); break;
+      case 'n': case 'N': toggleNotes(); break;
+      case 't': case 'T': resetTimer(); break;
+      case 'f': case 'F':
+        document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+        break;
+    }
+  });
+  document.getElementById('prev').onclick = () => go(i - 1);
+  document.getElementById('next').onclick = () => go(i + 1);
+  document.getElementById('notesBtn').onclick = toggleNotes;
+
+  // shrink .fit headings until they fit on one line
+  function fitHeadings() {
+    deck.querySelectorAll('.fit').forEach(el => {
+      el.style.fontSize = '';
+      let size = parseFloat(getComputedStyle(el).fontSize);
+      const avail = el.parentElement.clientWidth
+        - parseFloat(getComputedStyle(el.parentElement).paddingLeft)
+        - parseFloat(getComputedStyle(el.parentElement).paddingRight);
+      while (el.scrollWidth > avail && size > 20) { size -= 1; el.style.fontSize = size + 'px'; }
+    });
+  }
+  fitHeadings();
+  document.fonts?.ready.then(fitHeadings);
+
+  addEventListener('resize', fit);
+  fit();
+  go((parseInt(location.hash.slice(1), 10) || 1) - 1);
+})();
+</script>
+</body>
+</html>
