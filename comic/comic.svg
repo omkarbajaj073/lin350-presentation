@@ -1,0 +1,804 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  DON'T WAIT AND SEE: comic layout
+  2400 x 1200 (2:1). Two rows x four columns of panels.
+
+    Row A (top)    = the child raised WITHOUT sign language ("wait and see")
+    Row B (bottom) = the same child raised WITH sign language (plus speech)
+    Columns        = age 2 (just got the implant), age 4, age 8, age 16
+
+  Every panel is 547 x 515. Draw a panel's art inside its <g id="art-XX">
+  group, using that panel's own coordinates (0,0 = top-left corner of the panel).
+  The art is clipped to the panel border automatically.
+
+  Export to PNG:  rsvg-convert -w 2400 comic.svg -o comic.png
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1200" viewBox="0 0 2400 1200"
+     role="img" aria-labelledby="t d">
+  <title id="t">Don't Wait and See</title>
+  <desc id="d">An eight-panel comic in two rows. The top row follows a child with a cochlear implant raised without sign language; the bottom row follows the same child raised with sign language. Columns show ages 2, 4, 8 and 16. Full panel-by-panel description in descriptions.md.</desc>
+
+  <defs>
+    <style>
+      .label   { font-family: "Avenir Next", Avenir, Helvetica, Arial, sans-serif; font-weight: 700; }
+      .age     { font-size: 46px; fill: #111; }
+      .age-sub { font-size: 30px; font-weight: 500; fill: #555; }
+      .row     { font-size: 30px; letter-spacing: 4px; fill: #fff; }
+      .tag     { font-size: 26px; fill: #111; }
+      .hint    { font-family: "Avenir Next", Avenir, Helvetica, Arial, sans-serif; font-size: 30px; fill: #B5B5B5; }
+      .frame   { fill: none; stroke: #111; stroke-width: 6; }
+      .bg-a    { fill: #EFEFEF; }   /* without sign: flat grey */
+      .bg-b    { fill: #FFF7EE; }   /* with sign: very light warm */
+    </style>
+    <clipPath id="panel-clip"><rect width="547" height="515" rx="6"/></clipPath>
+
+    <!--
+      CHARACTER COLOURS (keep these the same in every panel)
+        Mom:    skin #F2CDAE, blonde hair #E8C064 (bun), shirt #5E8C8F, trousers #3E4A5C
+        Child:  skin #F6D5BC, hair #3B2A20, yellow clothes #F2D27A
+                cochlear implant = teal #0E7C86 processor behind her left ear + round coil on her head
+        Doctor (woman): skin #8D5B3F, shoulder-length hair #1E1E1E, white coat, blue-grey shirt #7A8CA5
+    -->
+
+    <!-- ===== REUSABLE HEADS (centred on 0,0; faces are drawn separately per panel) ===== -->
+    <g id="girl-head" stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <circle r="30" fill="#F6D5BC"/>
+      <path d="M-28 -5 C-26 -39 26 -39 28 -5 C18 -19 8 -23 0 -21 C-10 -23 -20 -17 -28 -5 Z" fill="#3B2A20"/>
+      <ellipse cx="29" cy="3" rx="6" ry="9" fill="#F6D5BC"/>
+      <!-- cochlear implant: coil on head, cable, ear hook, processor -->
+      <path d="M18 -27 C28 -29 34 -23 35 -13" fill="none" stroke-width="3"/>
+      <path d="M27 -7 C32 -15 40 -14 42 -7" fill="none"/>
+      <rect x="35" y="-9" width="12" height="34" rx="6" fill="#0E7C86" stroke-width="3"/>
+      <circle cx="41" cy="1" r="2" fill="#fff" stroke="none"/>
+      <circle cx="14" cy="-31" r="10" fill="#0E7C86" stroke-width="3"/>
+      <circle cx="14" cy="-31" r="3.5" fill="#111" stroke="none"/>
+    </g>
+    <g id="mom-head" stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <circle cy="-40" r="14" fill="#E8C064"/>
+      <circle r="32" fill="#F2CDAE"/>
+      <path d="M-32 2 C-36 -40 36 -40 32 2 C26 -18 12 -24 0 -22 C-12 -22 -26 -16 -32 2 Z" fill="#E8C064"/>
+    </g>
+
+    <!-- garbled-speech effect: blur + horizontal breaks -->
+    <filter id="blur-speech" x="-10%" y="-30%" width="120%" height="160%">
+      <feGaussianBlur stdDeviation="2.6"/>
+    </filter>
+    <mask id="broken-speech" maskUnits="userSpaceOnUse" x="0" y="0" width="547" height="515">
+      <rect width="547" height="515" fill="#fff"/>
+      <g fill="#000">
+        <rect x="0" y="52" width="547" height="4"/>
+        <rect x="0" y="63" width="547" height="3"/>
+        <rect x="0" y="96" width="547" height="4"/>
+        <rect x="0" y="106" width="547" height="3"/>
+        <rect x="262" y="40" width="14" height="80"/>
+        <rect x="333" y="40" width="9" height="80"/>
+        <rect x="428" y="40" width="16" height="80"/>
+        <rect x="486" y="40" width="8" height="80"/>
+      </g>
+    </mask>
+
+    <!-- girl from age 8: same head + a ponytail -->
+    <g id="girl-head-8" stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="-36" cy="8" rx="10" ry="22" transform="rotate(18 -36 8)" fill="#3B2A20"/>
+      <circle cx="-31" cy="-10" r="5" fill="#E0603A" stroke-width="3"/>
+      <use href="#girl-head"/>
+    </g>
+    <!-- girl from behind (age 8): implant visible on the left of the picture, ponytail on the right -->
+    <g id="girl-head-back" stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="-30" cy="4" rx="6" ry="9" fill="#F6D5BC"/>
+      <ellipse cx="30" cy="4" rx="6" ry="9" fill="#F6D5BC"/>
+      <circle r="30" fill="#3B2A20"/>
+      <ellipse cx="22" cy="30" rx="10" ry="22" transform="rotate(-14 22 30)" fill="#3B2A20"/>
+      <circle cx="18" cy="12" r="5" fill="#E0603A" stroke-width="3"/>
+      <path d="M-18 -20 C-26 -16 -30 -12 -30 -8" fill="none" stroke-width="3"/>
+      <rect x="-36" y="-10" width="12" height="34" rx="6" fill="#0E7C86" stroke-width="3"/>
+      <circle cx="-14" cy="-26" r="10" fill="#0E7C86" stroke-width="3"/>
+      <circle cx="-14" cy="-26" r="3.5" fill="#111" stroke="none"/>
+    </g>
+
+    <clipPath id="board-clip"><rect x="84" y="44" width="412" height="192"/></clipPath>
+
+    <!-- location caption used in A2 -->
+    <g id="caption-speech-therapy">
+      <rect x="14" y="462" width="250" height="40" rx="4" fill="#fff" stroke="#111" stroke-width="4"/>
+      <text class="label" x="139" y="490" font-size="23" fill="#111" text-anchor="middle" letter-spacing="2">SPEECH THERAPY</text>
+    </g>
+
+    <!-- location caption used in B3 -->
+    <g id="caption-deaf-school">
+      <rect x="14" y="462" width="216" height="40" rx="4" fill="#fff" stroke="#111" stroke-width="4"/>
+      <text class="label" x="122" y="490" font-size="23" fill="#111" text-anchor="middle" letter-spacing="2">DEAF SCHOOL</text>
+    </g>
+
+    <!-- ===== SPEECH THERAPIST (man, leaning over a table, pointing). Used in A2 ===== -->
+    <g id="therapist" stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="440" y="340" width="20" height="106" fill="#3E3E46"/>
+        <rect x="466" y="340" width="20" height="106" fill="#3E3E46"/>
+        <ellipse cx="448" cy="450" rx="16" ry="8" fill="#222"/>
+        <ellipse cx="480" cy="450" rx="16" ry="8" fill="#222"/>
+        <g transform="rotate(-14 462 345)">
+          <path d="M424 222 Q462 212 500 222 L504 350 L420 350 Z" fill="#8A9BB0"/>
+          <path d="M494 236 C504 270 506 300 500 326" fill="none" stroke-width="22"/>
+          <path d="M494 236 C504 270 506 300 500 326" fill="none" stroke="#8A9BB0" stroke-width="15"/>
+          <circle cx="500" cy="334" r="9" fill="#E1B48F"/>
+          <path d="M452 216 L462 232 L472 216" fill="none" stroke-width="3"/>
+          <rect x="454" y="198" width="16" height="20" fill="#E1B48F"/>
+          <circle cx="462" cy="174" r="32" fill="#E1B48F"/>
+          <path d="M430 168 C430 136 494 136 494 168 C486 154 472 148 462 150 C450 148 436 156 430 168 Z" fill="#6B4A2B"/>
+          <!-- angry brows, glasses, wide-open mouth -->
+          <path d="M440 158 L456 166 M484 158 L468 166" fill="none" stroke-width="5"/>
+          <rect x="439" y="166" width="20" height="16" rx="5" fill="#fff" fill-opacity=".5" stroke-width="3"/>
+          <rect x="465" y="166" width="20" height="16" rx="5" fill="#fff" fill-opacity=".5" stroke-width="3"/>
+          <path d="M459 172 H465" fill="none" stroke-width="3"/>
+          <circle cx="451" cy="175" r="3.2" fill="#111" stroke="none"/>
+          <circle cx="473" cy="175" r="3.2" fill="#111" stroke="none"/>
+          <ellipse cx="462" cy="194" rx="10" ry="8" fill="#7A2E2E" stroke-width="3"/>
+          <!-- pointing arm -->
+          <path d="M428 232 C400 250 380 280 362 300" fill="none" stroke-width="22"/>
+          <path d="M428 232 C400 250 380 280 362 300" fill="none" stroke="#8A9BB0" stroke-width="15"/>
+          <circle cx="358" cy="304" r="9" fill="#E1B48F"/>
+          <path d="M352 310 L340 322" fill="none" stroke-width="7"/>
+          <path d="M352 310 L340 322" fill="none" stroke="#E1B48F" stroke-width="3"/>
+        </g>
+    </g>
+
+    <!-- ===== LANGUAGE TUTOR (older man, friendly). Used in A3 ===== -->
+    <g id="tutor" stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="440" y="340" width="20" height="106" fill="#3E3E46"/>
+        <rect x="466" y="340" width="20" height="106" fill="#3E3E46"/>
+        <ellipse cx="448" cy="450" rx="16" ry="8" fill="#222"/>
+        <ellipse cx="480" cy="450" rx="16" ry="8" fill="#222"/>
+        <g transform="rotate(-14 462 345)">
+          <path d="M424 222 Q462 212 500 222 L504 350 L420 350 Z" fill="#7E9C7A"/>
+          <path d="M494 236 C504 270 506 300 500 326" fill="none" stroke-width="22"/>
+          <path d="M494 236 C504 270 506 300 500 326" fill="none" stroke="#7E9C7A" stroke-width="15"/>
+          <circle cx="500" cy="334" r="9" fill="#D9A77E"/>
+          <path d="M452 216 L462 232 L472 216" fill="none" stroke-width="3"/>
+          <rect x="454" y="198" width="16" height="20" fill="#D9A77E"/>
+          <circle cx="462" cy="174" r="32" fill="#D9A77E"/>
+          <path d="M430 168 C430 136 494 136 494 168 C486 154 472 148 462 150 C450 148 436 156 430 168 Z" fill="#A3A3A3"/>
+          <!-- friendly face, no glasses -->
+          <path d="M442 164 q8 -5 16 0 M466 164 q8 -5 16 0" fill="none" stroke-width="3.5"/>
+          <circle cx="451" cy="175" r="3.4" fill="#111" stroke="none"/>
+          <circle cx="473" cy="175" r="3.4" fill="#111" stroke="none"/>
+          <path d="M452 190 q10 9 20 0 Z" fill="#7A2E2E" stroke-width="3"/>
+          <!-- pointing arm -->
+          <path d="M428 232 C400 250 380 280 362 300" fill="none" stroke-width="22"/>
+          <path d="M428 232 C400 250 380 280 362 300" fill="none" stroke="#7E9C7A" stroke-width="15"/>
+          <circle cx="358" cy="304" r="9" fill="#D9A77E"/>
+          <path d="M352 310 L340 322" fill="none" stroke-width="7"/>
+          <path d="M352 310 L340 322" fill="none" stroke="#D9A77E" stroke-width="3"/>
+        </g>
+    </g>
+
+    <!-- location caption used in A3 -->
+    <g id="caption-language-lessons">
+      <rect x="14" y="462" width="282" height="40" rx="4" fill="#fff" stroke="#111" stroke-width="4"/>
+      <text class="label" x="155" y="490" font-size="23" fill="#111" text-anchor="middle" letter-spacing="2">LANGUAGE LESSONS</text>
+    </g>
+
+    <!-- ===== SCENE: speech therapy, age 4, without sign (A2) ===== -->
+    <symbol id="scene-therapy" viewBox="0 0 547 515">
+      <g stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <!-- room -->
+        <rect x="-10" y="440" width="570" height="90" fill="#000" fill-opacity=".06" stroke="none"/>
+        <line x1="0" y1="440" x2="547" y2="440" stroke-width="3"/>
+
+        <!-- child's chair -->
+        <rect x="100" y="292" width="12" height="88" rx="4" fill="#B8BEC6"/>
+        <rect x="100" y="368" width="96" height="12" rx="4" fill="#B8BEC6"/>
+        <rect x="106" y="380" width="9" height="62" fill="#B8BEC6"/>
+        <rect x="182" y="380" width="9" height="62" fill="#B8BEC6"/>
+
+        <!-- CHILD, age 4, sitting, upset -->
+        <rect x="132" y="370" width="14" height="56" fill="#5A6272"/>
+        <rect x="154" y="370" width="14" height="56" fill="#5A6272"/>
+        <ellipse cx="139" cy="430" rx="12" ry="7" fill="#222"/>
+        <ellipse cx="161" cy="430" rx="12" ry="7" fill="#222"/>
+        <rect x="122" y="294" width="56" height="80" rx="18" fill="#F2D27A"/>
+        <path d="M128 306 C116 326 124 346 142 352" fill="none" stroke-width="20"/>
+        <path d="M128 306 C116 326 124 346 142 352" fill="none" stroke="#F2D27A" stroke-width="13"/>
+        <path d="M172 306 C184 326 176 346 158 352" fill="none" stroke-width="20"/>
+        <path d="M172 306 C184 326 176 346 158 352" fill="none" stroke="#F2D27A" stroke-width="13"/>
+        <circle cx="146" cy="353" r="8" fill="#F6D5BC"/>
+        <circle cx="156" cy="353" r="8" fill="#F6D5BC"/>
+        <use href="#girl-head" transform="translate(150 262) scale(1.07)"/>
+        <path d="M133 252 L145 248 M167 252 L155 248" fill="none" stroke-width="3"/>
+        <circle cx="141" cy="263" r="3.6" fill="#111" stroke="none"/>
+        <circle cx="159" cy="263" r="3.6" fill="#111" stroke="none"/>
+        <path d="M142 281 q8 -6 16 0" fill="none" stroke-width="3"/>
+        <path d="M136 268 C131 277 132 283 137 283 C142 283 143 277 138 268 Z" fill="#8EC5E8" stroke-width="2"/>
+
+        <!-- table + picture card -->
+        <rect x="205" y="330" width="200" height="16" rx="4" fill="#C9A46A"/>
+        <rect x="215" y="346" width="12" height="96" fill="#C9A46A"/>
+        <rect x="383" y="346" width="12" height="96" fill="#C9A46A"/>
+        <rect x="262" y="262" width="62" height="68" rx="5" fill="#fff"/>
+        <circle cx="293" cy="296" r="18" fill="#E0603A"/>
+        <path d="M276 290 Q293 300 310 290" fill="none" stroke-width="3"/>
+
+        <use href="#therapist"/>
+
+        <!-- child's thought bubble: question marks -->
+        <g>
+          <circle cx="72" cy="128" r="34"/><circle cx="108" cy="102" r="38"/><circle cx="150" cy="118" r="34"/>
+          <circle cx="132" cy="152" r="30"/><circle cx="86" cy="156" r="28"/>
+          <circle cx="116" cy="198" r="8"/><circle cx="124" cy="215" r="5"/>
+        </g>
+        <g fill="#fff" stroke="none">
+          <circle cx="72" cy="128" r="34"/><circle cx="108" cy="102" r="38"/><circle cx="150" cy="118" r="34"/>
+          <circle cx="132" cy="152" r="30"/><circle cx="86" cy="156" r="28"/><circle cx="110" cy="130" r="30"/>
+          <circle cx="116" cy="198" r="8"/><circle cx="124" cy="215" r="5"/>
+        </g>
+        <g class="label" fill="#111" stroke="none" text-anchor="middle">
+          <text x="76" y="148" font-size="46">?</text>
+          <text x="112" y="140" font-size="58">?</text>
+          <text x="148" y="150" font-size="42">?</text>
+        </g>
+
+        <!-- therapist's speech bubble: dashed outline, blurred and broken text -->
+        <path d="M256 20 H506 Q532 20 532 46 V112 Q532 138 506 138 H434 L416 148 L404 138 H256 Q230 138 230 112 V46 Q230 20 256 20 Z"
+              fill="#fff" stroke="#555" stroke-width="5" stroke-dasharray="16 9"/>
+        <g mask="url(#broken-speech)">
+          <g filter="url(#blur-speech)" class="label" fill="#333" stroke="none" font-size="27" text-anchor="middle">
+            <text x="381" y="70">SAY BALL! B-BALL!</text>
+            <text x="381" y="112">WATCH MY MOUTH!</text>
+          </g>
+        </g>
+      </g>
+      <use href="#caption-speech-therapy"/>
+    </symbol>
+
+    <!-- ===== SCENE: home, age 4, with sign (B2) ===== -->
+    <symbol id="scene-home-4" viewBox="0 0 547 515">
+      <g stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <!-- room -->
+        <rect x="-10" y="440" width="570" height="90" fill="#000" fill-opacity=".06" stroke="none"/>
+        <line x1="0" y1="440" x2="547" y2="440" stroke-width="3"/>
+        <rect x="214" y="222" width="72" height="56" rx="4" fill="#fff"/>
+        <path d="M222 270 L244 244 L258 258 L268 248 L280 270 Z" fill="#9DBF9E" stroke-width="3"/>
+        <circle cx="268" cy="236" r="6" fill="#F2D27A" stroke-width="2"/>
+        <ellipse cx="160" cy="456" rx="128" ry="16" fill="#E7C3AE"/>
+        <path d="M24 412 L60 412 L55 452 L29 452 Z" fill="#C9A46A"/>
+        <path d="M42 412 C30 392 22 382 26 366 M42 412 C42 388 44 372 50 360 M42 412 C54 394 62 386 66 374" fill="none" stroke="#4E7A55" stroke-width="7"/>
+
+        <!-- couch -->
+        <rect x="318" y="290" width="240" height="96" rx="22" fill="#C9B79C"/>
+        <rect x="306" y="364" width="250" height="36" rx="14" fill="#D8C8AE"/>
+        <rect x="296" y="330" width="38" height="82" rx="16" fill="#C9B79C"/>
+        <rect x="318" y="400" width="10" height="40" fill="#8C7A60"/>
+
+        <!-- MOM, sitting on the couch -->
+        <rect x="376" y="384" width="22" height="64" fill="#3E4A5C"/>
+        <rect x="422" y="384" width="22" height="64" fill="#3E4A5C"/>
+        <ellipse cx="384" cy="452" rx="16" ry="9" fill="#222"/>
+        <ellipse cx="438" cy="452" rx="16" ry="9" fill="#222"/>
+        <rect x="366" y="358" width="88" height="32" rx="12" fill="#3E4A5C"/>
+        <path d="M380 272 Q410 262 440 272 L450 366 L370 366 Z" fill="#5E8C8F"/>
+        <rect x="402" y="256" width="16" height="20" fill="#F2CDAE"/>
+        <use href="#mom-head" transform="translate(410 236)"/>
+        <path d="M393 240 q5 -4 10 0 M413 240 q5 -4 10 0" fill="none" stroke-width="3"/>
+        <path d="M398 252 q10 8 20 0" fill="none" stroke-width="3"/>
+        <!-- signing arms + motion lines -->
+        <path d="M384 284 C360 306 368 322 392 318" fill="none" stroke-width="22"/>
+        <path d="M384 284 C360 306 368 322 392 318" fill="none" stroke="#5E8C8F" stroke-width="15"/>
+        <path d="M436 284 C460 306 452 322 428 318" fill="none" stroke-width="22"/>
+        <path d="M436 284 C460 306 452 322 428 318" fill="none" stroke="#5E8C8F" stroke-width="15"/>
+        <path d="M392 308 L386 294 M398 306 L398 291 M404 308 L410 295" fill="none" stroke-width="8"/>
+        <path d="M392 308 L386 294 M398 306 L398 291 M404 308 L410 295" fill="none" stroke="#F2CDAE" stroke-width="4"/>
+        <circle cx="398" cy="314" r="9" fill="#F2CDAE"/>
+        <path d="M424 308 L420 294 M430 306 L432 292" fill="none" stroke-width="8"/>
+        <path d="M424 308 L420 294 M430 306 L432 292" fill="none" stroke="#F2CDAE" stroke-width="4"/>
+        <circle cx="426" cy="314" r="9" fill="#F2CDAE"/>
+        <path d="M356 298 q-8 10 0 22 M346 292 q-12 16 0 34" fill="none" stroke-width="3"/>
+        <path d="M464 298 q8 10 0 22 M474 292 q12 16 0 34" fill="none" stroke-width="3"/>
+
+        <!-- CHILD, age 4, standing, signing -->
+        <rect x="134" y="394" width="13" height="54" fill="#5A6272"/>
+        <rect x="154" y="394" width="13" height="54" fill="#5A6272"/>
+        <ellipse cx="140" cy="452" rx="12" ry="7" fill="#222"/>
+        <ellipse cx="161" cy="452" rx="12" ry="7" fill="#222"/>
+        <path d="M126 318 Q150 310 174 318 L186 400 L114 400 Z" fill="#F2D27A"/>
+        <use href="#girl-head" transform="translate(150 288) scale(1.07)"/>
+        <path d="M137 278 L148 276 M157 276 L168 278" fill="none" stroke-width="3"/>
+        <circle cx="145" cy="289" r="3.6" fill="#111" stroke="none"/>
+        <circle cx="163" cy="289" r="3.6" fill="#111" stroke="none"/>
+        <path d="M148 305 q8 -4 14 0" fill="none" stroke-width="3"/>
+        <!-- signing arms + motion lines -->
+        <path d="M128 326 C106 342 108 352 124 346" fill="none" stroke-width="20"/>
+        <path d="M128 326 C106 342 108 352 124 346" fill="none" stroke="#F2D27A" stroke-width="13"/>
+        <path d="M172 326 C194 342 192 352 176 346" fill="none" stroke-width="20"/>
+        <path d="M172 326 C194 342 192 352 176 346" fill="none" stroke="#F2D27A" stroke-width="13"/>
+        <path d="M123 334 L118 322 M129 332 L129 319 M135 334 L140 322" fill="none" stroke-width="7"/>
+        <path d="M123 334 L118 322 M129 332 L129 319 M135 334 L140 322" fill="none" stroke="#F6D5BC" stroke-width="3"/>
+        <circle cx="129" cy="340" r="8" fill="#F6D5BC"/>
+        <path d="M173 332 L175 318" fill="none" stroke-width="7"/>
+        <path d="M173 332 L175 318" fill="none" stroke="#F6D5BC" stroke-width="3"/>
+        <circle cx="172" cy="340" r="8" fill="#F6D5BC"/>
+        <path d="M100 324 q-8 10 0 22 M90 318 q-12 16 0 34" fill="none" stroke-width="3"/>
+        <path d="M200 324 q8 10 0 22 M210 318 q12 16 0 34" fill="none" stroke-width="3"/>
+
+        <!-- child's SIGNED line: ASL bubble (coral border + ASL tag) -->
+        <path d="M40 62 H240 Q262 62 262 84 V194 Q262 216 240 216 H138 L120 248 L110 216 H40 Q18 216 18 194 V84 Q18 62 40 62 Z"
+              fill="#fff" stroke="#B9472A" stroke-width="6"/>
+        <rect x="30" y="48" width="66" height="30" rx="15" fill="#B9472A" stroke="none"/>
+        <text class="label" x="63" y="71" font-size="19" fill="#fff" stroke="none" text-anchor="middle" letter-spacing="2">ASL</text>
+        <g class="label" font-size="25" fill="#111" stroke="none" text-anchor="middle" font-style="italic">
+          <text x="140" y="108">I am not doing</text>
+          <text x="140" y="138">well in speech</text>
+          <text x="140" y="168">therapy. I can’t</text>
+          <text x="140" y="198">hear well.</text>
+        </g>
+
+        <!-- mom's speech bubble -->
+        <path d="M302 26 H512 Q534 26 534 48 V122 Q534 144 512 144 H394 L380 200 L370 144 H302 Q280 144 280 122 V48 Q280 26 302 26 Z"
+              fill="#fff" stroke="#B9472A" stroke-width="6"/>
+        <rect x="292" y="12" width="66" height="30" rx="15" fill="#B9472A" stroke="none"/>
+        <text class="label" x="325" y="35" font-size="19" fill="#fff" stroke="none" text-anchor="middle" letter-spacing="2">ASL</text>
+        <g class="label" font-size="25" fill="#111" stroke="none" text-anchor="middle">
+          <text x="407" y="68" font-style="italic">I guess the</text>
+          <text x="407" y="98" font-style="italic">implants don’t</text>
+          <text x="407" y="128" font-style="italic">work. That’s ok.</text>
+        </g>
+      </g>
+    </symbol>
+
+    <!-- ===== SCENE: language lessons, age 8, without sign (A3) ===== -->
+    <symbol id="scene-lessons-8" viewBox="0 0 547 515">
+      <g stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <rect x="-10" y="440" width="570" height="90" fill="#000" fill-opacity=".06" stroke="none"/>
+        <line x1="0" y1="440" x2="547" y2="440" stroke-width="3"/>
+
+        <!-- child's chair -->
+        <rect x="96" y="284" width="12" height="96" rx="4" fill="#B8BEC6"/>
+        <rect x="96" y="368" width="104" height="12" rx="4" fill="#B8BEC6"/>
+        <rect x="102" y="380" width="9" height="62" fill="#B8BEC6"/>
+        <rect x="186" y="380" width="9" height="62" fill="#B8BEC6"/>
+
+        <!-- CHILD, age 8, sitting, thoughtful, starting to understand -->
+        <rect x="128" y="368" width="17" height="66" fill="#5A6272"/>
+        <rect x="155" y="368" width="17" height="66" fill="#5A6272"/>
+        <ellipse cx="136" cy="438" rx="14" ry="7" fill="#222"/>
+        <ellipse cx="164" cy="438" rx="14" ry="7" fill="#222"/>
+        <rect x="116" y="280" width="68" height="96" rx="20" fill="#F2D27A"/>
+        <path d="M122 300 C108 326 116 348 138 354" fill="none" stroke-width="21"/>
+        <path d="M122 300 C108 326 116 348 138 354" fill="none" stroke="#F2D27A" stroke-width="14"/>
+        <path d="M178 300 C192 326 184 348 162 354" fill="none" stroke-width="21"/>
+        <path d="M178 300 C192 326 184 348 162 354" fill="none" stroke="#F2D27A" stroke-width="14"/>
+        <circle cx="144" cy="356" r="8" fill="#F6D5BC"/>
+        <circle cx="156" cy="356" r="8" fill="#F6D5BC"/>
+        <use href="#girl-head-8" transform="translate(150 244) scale(1.12)"/>
+        <path d="M133 236 q7 -5 14 0 M153 236 q7 -5 14 0" fill="none" stroke-width="3.5"/>
+        <circle cx="141" cy="247" r="3.8" fill="#111" stroke="none"/>
+        <circle cx="159" cy="247" r="3.8" fill="#111" stroke="none"/>
+        <path d="M143 263 q7 5 14 0" fill="none" stroke-width="3.5"/>
+
+        <!-- table + word card (eat / eaten) -->
+        <rect x="215" y="330" width="190" height="16" rx="4" fill="#C9A46A"/>
+        <rect x="225" y="346" width="12" height="96" fill="#C9A46A"/>
+        <rect x="383" y="346" width="12" height="96" fill="#C9A46A"/>
+        <rect x="262" y="262" width="62" height="68" rx="5" fill="#fff"/>
+        <g class="label" fill="#111" stroke="none" text-anchor="middle">
+          <text x="293" y="286" font-size="16">eat</text>
+          <text x="293" y="322" font-size="16">eaten</text>
+        </g>
+        <path d="M293 292 V306 M287 300 L293 307 L299 300" fill="none" stroke-width="2.5"/>
+
+        <use href="#tutor"/>
+
+        <!-- child's thought bubble -->
+        <g>
+          <circle cx="58" cy="100" r="36"/><circle cx="115" cy="80" r="40"/><circle cx="180" cy="84" r="40"/>
+          <circle cx="222" cy="118" r="32"/><circle cx="178" cy="148" r="32"/><circle cx="104" cy="150" r="34"/>
+          <circle cx="44" cy="132" r="28"/>
+          <circle cx="120" cy="196" r="6"/><circle cx="130" cy="206" r="4"/>
+        </g>
+        <g fill="#fff" stroke="none">
+          <circle cx="58" cy="100" r="36"/><circle cx="115" cy="80" r="40"/><circle cx="180" cy="84" r="40"/>
+          <circle cx="222" cy="118" r="32"/><circle cx="178" cy="148" r="32"/><circle cx="104" cy="150" r="34"/>
+          <circle cx="44" cy="132" r="28"/><circle cx="132" cy="116" r="48"/>
+          <circle cx="120" cy="196" r="6"/><circle cx="130" cy="206" r="4"/>
+        </g>
+        <g class="label" fill="#111" stroke="none" font-size="20" text-anchor="middle">
+          <text x="132" y="100">I think I’m starting</text>
+          <text x="132" y="126">to understand</text>
+          <text x="132" y="152">this language.</text>
+        </g>
+
+        <!-- therapist's speech bubble: plain and clear this time -->
+        <path d="M288 20 H506 Q532 20 532 46 V112 Q532 138 506 138 H434 L416 148 L404 138 H288 Q262 138 262 112 V46 Q262 20 288 20 Z" fill="#fff"/>
+        <g class="label" fill="#111" stroke="none" font-size="22" text-anchor="middle">
+          <text x="397" y="60">“Eaten” is the past</text>
+          <text x="397" y="88">participle of “eat.”</text>
+          <text x="397" y="116">Now you try!</text>
+        </g>
+      </g>
+      <use href="#caption-language-lessons"/>
+    </symbol>
+
+    <!-- ===== SCENE: Deaf school classroom, age 8, with sign (B3) ===== -->
+    <symbol id="scene-classroom" viewBox="0 0 547 515">
+      <g stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <!-- blackboard with the solar system -->
+        <rect x="76" y="36" width="428" height="208" rx="6" fill="#8C6A43"/>
+        <rect x="84" y="44" width="412" height="192" fill="#2F4A3C" stroke-width="3"/>
+        <rect x="70" y="244" width="440" height="10" rx="3" fill="#8C6A43"/>
+        <g clip-path="url(#board-clip)">
+          <g fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-dasharray="6 6">
+            <circle cx="110" cy="150" r="80"/><circle cx="110" cy="150" r="105"/><circle cx="110" cy="150" r="133"/>
+            <circle cx="110" cy="150" r="158"/><circle cx="110" cy="150" r="200"/><circle cx="110" cy="150" r="258"/>
+            <circle cx="110" cy="150" r="310"/><circle cx="110" cy="150" r="352"/>
+          </g>
+          <circle cx="110" cy="150" r="52" fill="#F2C14E" stroke-width="3"/>
+        </g>
+        <g stroke-width="2.5">
+          <circle cx="190" cy="150" r="5" fill="#B8B0A6"/>
+          <circle cx="215" cy="150" r="8" fill="#E8C98E"/>
+          <circle cx="243" cy="150" r="9" fill="#6FA8DC"/>
+          <circle cx="268" cy="150" r="7" fill="#D0694A"/>
+          <circle cx="310" cy="150" r="19" fill="#D8B58A"/>
+          <path d="M294 145 H326 M293 154 H327" fill="none" stroke="#A9825A" stroke-width="3"/>
+          <ellipse cx="368" cy="150" rx="30" ry="7" fill="none" stroke="#E9D6A8" stroke-width="4"/>
+          <circle cx="368" cy="150" r="15" fill="#E9D6A8"/>
+          <path d="M338 150 Q368 160 398 150" fill="none" stroke="#C9B07A" stroke-width="4"/>
+          <circle cx="420" cy="150" r="12" fill="#A9DCE3"/>
+          <circle cx="462" cy="150" r="12" fill="#5B7FD6"/>
+        </g>
+        <text class="label" x="290" y="82" font-size="24" fill="#fff" fill-opacity=".85" stroke="none" text-anchor="middle" letter-spacing="2">SOLAR SYSTEM</text>
+
+        <!-- classmate, left (raising hand) -->
+        <path d="M84 418 C80 370 78 320 82 286" fill="none" stroke-width="22"/>
+        <path d="M84 418 C80 370 78 320 82 286" fill="none" stroke="#9DBF9E" stroke-width="15"/>
+        <circle cx="82" cy="278" r="10" fill="#8D5B3F"/>
+        <path d="M60 430 Q110 410 160 430 L172 530 L48 530 Z" fill="#9DBF9E"/>
+        <rect x="102" y="396" width="16" height="22" fill="#8D5B3F"/>
+        <ellipse cx="80" cy="384" rx="6" ry="9" fill="#8D5B3F"/>
+        <ellipse cx="140" cy="384" rx="6" ry="9" fill="#8D5B3F"/>
+        <circle cx="110" cy="380" r="30" fill="#1E1E1E"/>
+
+        <!-- classmate, right (raising hand, wears a hearing aid) -->
+        <path d="M470 424 C478 378 484 330 482 294" fill="none" stroke-width="22"/>
+        <path d="M470 424 C478 378 484 330 482 294" fill="none" stroke="#9C8BB5" stroke-width="15"/>
+        <circle cx="482" cy="286" r="10" fill="#F2CDAE"/>
+        <path d="M398 436 Q448 416 498 436 L510 530 L386 530 Z" fill="#9C8BB5"/>
+        <rect x="440" y="402" width="16" height="22" fill="#F2CDAE"/>
+        <ellipse cx="418" cy="390" rx="6" ry="9" fill="#F2CDAE"/>
+        <ellipse cx="478" cy="390" rx="6" ry="9" fill="#F2CDAE"/>
+        <path d="M476 378 C488 380 490 396 484 404" fill="none" stroke-width="10"/>
+        <path d="M476 378 C488 380 490 396 484 404" fill="none" stroke="#D8C3A5" stroke-width="5"/>
+        <circle cx="448" cy="386" r="30" fill="#B5562B"/>
+        <circle cx="416" cy="404" r="10" fill="#B5562B"/>
+        <circle cx="480" cy="404" r="10" fill="#B5562B"/>
+
+        <!-- THE GIRL, centre, from behind, hand up high -->
+        <path d="M308 404 C320 350 326 300 324 262" fill="none" stroke-width="24"/>
+        <path d="M308 404 C320 350 326 300 324 262" fill="none" stroke="#F2D27A" stroke-width="16"/>
+        <circle cx="324" cy="252" r="11" fill="#F6D5BC"/>
+        <path d="M318 246 L316 234 M324 244 L324 230 M330 246 L332 234" fill="none" stroke-width="7"/>
+        <path d="M318 246 L316 234 M324 244 L324 230 M330 246 L332 234" fill="none" stroke="#F6D5BC" stroke-width="3"/>
+        <path d="M226 412 Q276 392 326 412 L340 530 L212 530 Z" fill="#F2D27A"/>
+        <rect x="268" y="376" width="16" height="22" fill="#F6D5BC"/>
+        <use href="#girl-head-back" transform="translate(276 352) scale(1.12)"/>
+      </g>
+      <use href="#caption-deaf-school"/>
+    </symbol>
+
+    <!-- ===== SCENE: comprehension test, age 16, without sign (A4) ===== -->
+    <symbol id="scene-reading-test" viewBox="0 0 547 515">
+      <g stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <!-- exam room -->
+        <rect x="-10" y="470" width="570" height="60" fill="#000" fill-opacity=".06" stroke="none"/>
+        <line x1="0" y1="470" x2="547" y2="470" stroke-width="3"/>
+        <circle cx="474" cy="96" r="36" fill="#fff"/>
+        <path d="M474 68 V74 M474 118 V124 M446 96 H452 M496 96 H502" fill="none" stroke-width="3"/>
+        <path d="M474 96 V76 M474 96 L490 104" fill="none" stroke-width="4"/>
+        <circle cx="474" cy="96" r="3" fill="#111" stroke="none"/>
+        <!-- THE GIRL, age 16, at an exam desk -->
+        <path d="M232 300 Q290 286 348 300 L362 372 L218 372 Z" fill="#F2D27A"/>
+        <rect x="281" y="280" width="18" height="16" fill="#F6D5BC"/>
+        <!-- hand on her head -->
+        <path d="M238 306 C210 300 214 262 242 244" fill="none" stroke-width="22"/>
+        <path d="M238 306 C210 300 214 262 242 244" fill="none" stroke="#F2D27A" stroke-width="15"/>
+        <use href="#girl-head-8" transform="translate(290 250) scale(1.22)"/>
+        <circle cx="248" cy="244" r="11" fill="#F6D5BC"/>
+        <!-- confused face -->
+        <path d="M268 236 q8 -7 16 0 M296 240 L311 238" fill="none" stroke-width="3.5"/>
+        <circle cx="278" cy="251" r="4" fill="#111" stroke="none"/>
+        <circle cx="302" cy="251" r="4" fill="#111" stroke="none"/>
+        <path d="M279 272 q5 -4 10 0 q5 4 10 0" fill="none" stroke-width="3.5"/>
+        <!-- desk -->
+        <path d="M70 338 L510 338 L530 396 L50 396 Z" fill="#C9A46A"/>
+        <rect x="50" y="396" width="480" height="18" fill="#B08A55"/>
+        <rect x="66" y="414" width="14" height="58" fill="#B08A55"/>
+        <rect x="500" y="414" width="14" height="58" fill="#B08A55"/>
+        <!-- test paper: lines of text -->
+        <path d="M182 346 L346 346 L356 392 L172 392 Z" fill="#fff" stroke-width="3"/>
+        <path d="M196 354 H300 M194 362 H334 M192 370 H336 M190 378 H338 M188 386 H290" fill="none" stroke="#9AA0A8" stroke-width="3"/>
+        <!-- writing arm with idle pencil -->
+        <path d="M344 306 C364 330 360 352 340 364" fill="none" stroke-width="22"/>
+        <path d="M344 306 C364 330 360 352 340 364" fill="none" stroke="#F2D27A" stroke-width="15"/>
+        <path d="M330 372 L356 346" fill="none" stroke-width="9"/>
+        <path d="M330 372 L356 346" fill="none" stroke="#F2C14E" stroke-width="5"/>
+        <circle cx="338" cy="366" r="10" fill="#F6D5BC"/>
+
+        <!-- thought bubble -->
+        <g>
+          <circle cx="70" cy="120" r="45"/><circle cx="130" cy="90" r="48"/><circle cx="200" cy="90" r="46"/>
+          <circle cx="252" cy="124" r="42"/><circle cx="196" cy="158" r="40"/><circle cx="116" cy="160" r="40"/>
+          <circle cx="252" cy="198" r="9"/><circle cx="262" cy="214" r="5"/>
+        </g>
+        <g fill="#fff" stroke="none">
+          <circle cx="70" cy="120" r="45"/><circle cx="130" cy="90" r="48"/><circle cx="200" cy="90" r="46"/>
+          <circle cx="252" cy="124" r="42"/><circle cx="196" cy="158" r="40"/><circle cx="116" cy="160" r="40"/><circle cx="160" cy="124" r="50"/>
+          <circle cx="252" cy="198" r="9"/><circle cx="262" cy="214" r="5"/>
+        </g>
+        <g class="label" fill="#111" stroke="none" font-size="30" text-anchor="middle">
+          <text x="160" y="118">What does</text>
+          <text x="160" y="154">this mean?</text>
+        </g>
+      </g>
+      <g>
+        <rect x="14" y="462" width="336" height="40" rx="4" fill="#fff" stroke="#111" stroke-width="4"/>
+        <text class="label" x="182" y="490" font-size="23" fill="#111" text-anchor="middle" letter-spacing="2">COMPREHENSION TEST</text>
+      </g>
+    </symbol>
+
+    <!-- ===== SCENE: USA Math Olympiad, age 16, with sign (B4) ===== -->
+    <symbol id="scene-imo" viewBox="0 0 547 515">
+      <g stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <!-- exam room -->
+        <rect x="-10" y="470" width="570" height="60" fill="#000" fill-opacity=".06" stroke="none"/>
+        <line x1="0" y1="470" x2="547" y2="470" stroke-width="3"/>
+        <circle cx="474" cy="96" r="36" fill="#fff"/>
+        <path d="M474 68 V74 M474 118 V124 M446 96 H452 M496 96 H502" fill="none" stroke-width="3"/>
+        <path d="M474 96 V76 M474 96 L490 104" fill="none" stroke-width="4"/>
+        <circle cx="474" cy="96" r="3" fill="#111" stroke="none"/>
+        <!-- THE GIRL, age 16, at an exam desk -->
+        <path d="M232 300 Q290 286 348 300 L362 372 L218 372 Z" fill="#F2D27A"/>
+        <rect x="281" y="280" width="18" height="16" fill="#F6D5BC"/>
+        <use href="#girl-head-8" transform="translate(290 250) scale(1.22)"/>
+        <!-- determined face + sweat drop -->
+        <path d="M267 238 L284 245 M313 238 L296 245" fill="none" stroke-width="3.5"/>
+        <circle cx="279" cy="253" r="4" fill="#111" stroke="none"/>
+        <circle cx="301" cy="253" r="4" fill="#111" stroke="none"/>
+        <path d="M282 271 q8 -3 16 0" fill="none" stroke-width="3.5"/>
+        <path d="M262 222 C257 231 258 237 263 237 C268 237 269 231 264 222 Z" fill="#8EC5E8" stroke-width="2"/>
+        <!-- desk -->
+        <path d="M70 338 L510 338 L530 396 L50 396 Z" fill="#C9A46A"/>
+        <rect x="50" y="396" width="480" height="18" fill="#B08A55"/>
+        <rect x="66" y="414" width="14" height="58" fill="#B08A55"/>
+        <rect x="500" y="414" width="14" height="58" fill="#B08A55"/>
+        <!-- problem sheet + scratch paper with a convex curve and its chord -->
+        <path d="M120 346 L230 346 L236 392 L110 392 Z" fill="#fff" stroke-width="3"/>
+        <path d="M130 354 H196 M128 363 H222 M126 372 H224 M124 381 H200" fill="none" stroke="#9AA0A8" stroke-width="3"/>
+        <path d="M262 346 L388 346 L398 392 L254 392 Z" fill="#fff" stroke-width="3"/>
+        <path d="M274 356 Q306 392 344 354" fill="none" stroke="#555" stroke-width="3"/>
+        <path d="M280 362 L340 360" fill="none" stroke="#B9472A" stroke-width="2.5"/>
+        <path d="M352 360 H380 M350 370 H384 M348 380 H372" fill="none" stroke="#9AA0A8" stroke-width="3"/>
+        <!-- crumpled scratch paper -->
+        <path d="M444 358 l10 -8 l12 4 l6 10 l-6 10 l-14 2 l-10 -8 Z" fill="#fff" stroke-width="3"/>
+        <path d="M450 362 l8 2 l6 -4" fill="none" stroke-width="2"/>
+        <path d="M470 376 l9 -6 l10 3 l4 9 l-6 8 l-11 0 l-7 -6 Z" fill="#fff" stroke-width="3"/>
+        <!-- arms: one holding the sheet, one writing -->
+        <path d="M236 306 C216 330 220 352 238 362" fill="none" stroke-width="22"/>
+        <path d="M236 306 C216 330 220 352 238 362" fill="none" stroke="#F2D27A" stroke-width="15"/>
+        <circle cx="244" cy="364" r="10" fill="#F6D5BC"/>
+        <path d="M344 306 C364 330 362 352 346 364" fill="none" stroke-width="22"/>
+        <path d="M344 306 C364 330 362 352 346 364" fill="none" stroke="#F2D27A" stroke-width="15"/>
+        <path d="M344 380 L368 350" fill="none" stroke-width="9"/>
+        <path d="M344 380 L368 350" fill="none" stroke="#F2C14E" stroke-width="5"/>
+        <circle cx="350" cy="368" r="10" fill="#F6D5BC"/>
+        <path d="M376 384 q6 -4 12 0 M380 392 q6 -4 12 0" fill="none" stroke-width="2.5"/>
+
+        <!-- thought bubble -->
+        <g>
+          <circle cx="70" cy="120" r="45"/><circle cx="130" cy="90" r="48"/><circle cx="200" cy="90" r="46"/>
+          <circle cx="252" cy="124" r="42"/><circle cx="196" cy="158" r="40"/><circle cx="116" cy="160" r="40"/>
+          <circle cx="252" cy="198" r="9"/><circle cx="262" cy="214" r="5"/>
+        </g>
+        <g fill="#fff" stroke="none">
+          <circle cx="70" cy="120" r="45"/><circle cx="130" cy="90" r="48"/><circle cx="200" cy="90" r="46"/>
+          <circle cx="252" cy="124" r="42"/><circle cx="196" cy="158" r="40"/><circle cx="116" cy="160" r="40"/><circle cx="160" cy="124" r="50"/>
+          <circle cx="252" cy="198" r="9"/><circle cx="262" cy="214" r="5"/>
+        </g>
+        <g class="label" fill="#111" stroke="none" text-anchor="middle">
+          <text x="160" y="96" font-size="21">Jensen’s inequality…</text>
+          <text x="160" y="128" font-size="24" font-weight="500" font-family="Georgia, 'Times New Roman', serif" font-style="italic">f(E[X]) ≤ E[f(X)]</text>
+          <text x="160" y="158" font-size="21">what do I do now…</text>
+        </g>
+      </g>
+      <g>
+        <rect x="14" y="462" width="296" height="40" rx="4" fill="#fff" stroke="#111" stroke-width="4"/>
+        <text class="label" x="162" y="490" font-size="23" fill="#111" text-anchor="middle" letter-spacing="2">USA MATH OLYMPIAD</text>
+      </g>
+    </symbol>
+
+    <!-- ===== SCENE: hospital, age 2 (used in A1 and B1) ===== -->
+    <symbol id="scene-hospital" viewBox="0 0 547 515">
+      <g stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+
+        <!-- room -->
+        <rect x="-10" y="440" width="570" height="90" fill="#000" fill-opacity=".06" stroke="none"/>
+        <line x1="0" y1="440" x2="547" y2="440" stroke-width="3"/>
+        <rect x="370" y="70" width="135" height="115" rx="4" fill="#DCE9F2"/>
+        <path d="M437.5 70 V185 M370 127.5 H505" fill="none" stroke-width="3"/>
+        <rect x="212" y="84" width="58" height="58" rx="8" fill="#fff"/>
+        <path d="M241 96 V130 M224 113 H258" stroke="#C0504D" stroke-width="10" stroke-linecap="butt"/>
+
+        <!-- hospital bed -->
+        <rect x="490" y="250" width="22" height="215" rx="6" fill="#B8BEC6"/>
+        <rect x="248" y="372" width="12" height="80" fill="#B8BEC6"/>
+        <rect x="470" y="372" width="12" height="80" fill="#B8BEC6"/>
+        <circle cx="254" cy="458" r="8" fill="#555"/>
+        <circle cx="476" cy="458" r="8" fill="#555"/>
+        <rect x="232" y="356" width="268" height="20" rx="4" fill="#B8BEC6"/>
+        <rect x="232" y="328" width="262" height="30" rx="8" fill="#fff"/>
+        <rect x="430" y="304" width="60" height="26" rx="12" fill="#fff"/>
+
+        <!-- DOCTOR (standing, left, holding a clipboard) -->
+        <rect x="92" y="370" width="20" height="82" fill="#4A4F5A"/>
+        <rect x="118" y="370" width="20" height="82" fill="#4A4F5A"/>
+        <ellipse cx="100" cy="455" rx="15" ry="8" fill="#222"/>
+        <ellipse cx="132" cy="455" rx="15" ry="8" fill="#222"/>
+        <path d="M80 226 C60 270 56 310 60 338" fill="none" stroke-width="24"/>
+        <path d="M80 226 C60 270 56 310 60 338" fill="none" stroke="#fff" stroke-width="16"/>
+        <circle cx="60" cy="346" r="9" fill="#8D5B3F"/>
+        <path d="M78 214 Q115 204 152 214 L162 380 L68 380 Z" fill="#fff"/>
+        <path d="M104 212 L115 250 L126 212 Z" fill="#7A8CA5"/>
+        <path d="M115 252 V380" fill="none" stroke-width="3"/>
+        <rect x="108" y="196" width="14" height="18" fill="#8D5B3F"/>
+        <path d="M101 213 C99 236 108 254 104 276" fill="none" stroke="#333" stroke-width="4"/>
+        <path d="M129 213 C131 226 124 232 117 232" fill="none" stroke="#333" stroke-width="4"/>
+        <circle cx="104" cy="282" r="7" fill="#999"/>
+        <path d="M87 164 C78 196 80 224 92 232 L106 226 C98 210 94 190 97 170 Z M143 164 C152 196 150 224 138 232 L124 226 C132 210 136 190 133 170 Z" fill="#1E1E1E"/>
+        <circle cx="115" cy="172" r="30" fill="#8D5B3F"/>
+        <path d="M85 168 C86 136 144 136 145 168 C138 154 126 150 115 150 C102 150 90 156 85 168 Z" fill="#1E1E1E"/>
+        <circle cx="105" cy="176" r="3.2" fill="#111" stroke="none"/>
+        <circle cx="125" cy="176" r="3.2" fill="#111" stroke="none"/>
+        <path d="M106 188 q9 7 18 0" fill="none" stroke-width="3"/>
+        <path d="M150 226 C168 252 156 286 136 298" fill="none" stroke-width="24"/>
+        <path d="M150 226 C168 252 156 286 136 298" fill="none" stroke="#fff" stroke-width="16"/>
+        <g transform="rotate(-8 154 293)">
+          <rect x="130" y="262" width="48" height="62" rx="4" fill="#C9A46A"/>
+          <rect x="136" y="270" width="36" height="48" fill="#fff" stroke-width="2"/>
+          <path d="M141 282 H167 M141 292 H167 M141 302 H160" fill="none" stroke="#999" stroke-width="2.5"/>
+        </g>
+        <circle cx="133" cy="300" r="9" fill="#8D5B3F"/>
+
+        <!-- MOM (sitting on the edge of the bed, holding the child) -->
+        <rect x="296" y="336" width="22" height="112" fill="#3E4A5C"/>
+        <rect x="324" y="336" width="22" height="112" fill="#3E4A5C"/>
+        <ellipse cx="305" cy="452" rx="16" ry="9" fill="#222"/>
+        <ellipse cx="339" cy="452" rx="16" ry="9" fill="#222"/>
+        <rect x="282" y="316" width="80" height="30" rx="12" fill="#3E4A5C"/>
+        <path d="M290 232 Q320 222 350 232 L362 326 L278 326 Z" fill="#5E8C8F"/>
+        <rect x="312" y="212" width="16" height="20" fill="#F2CDAE"/>
+        <circle cx="320" cy="150" r="14" fill="#E8C064"/>
+        <circle cx="320" cy="190" r="32" fill="#F2CDAE"/>
+        <path d="M288 192 C284 150 356 150 352 192 C346 172 332 166 320 168 C308 168 294 174 288 192 Z" fill="#E8C064"/>
+        <path d="M306 194 q5 -4 10 0 M326 194 q5 -4 10 0" fill="none" stroke-width="3"/>
+        <path d="M310 207 q10 8 20 0" fill="none" stroke-width="3"/>
+        <!-- arms (drawn before the child so they wrap around her) -->
+        <path d="M292 242 C278 282 290 310 348 314" fill="none" stroke-width="22"/>
+        <path d="M292 242 C278 282 290 310 348 314" fill="none" stroke="#5E8C8F" stroke-width="15"/>
+        <path d="M350 242 C376 262 410 292 414 312" fill="none" stroke-width="22"/>
+        <path d="M350 242 C376 262 410 292 414 312" fill="none" stroke="#5E8C8F" stroke-width="15"/>
+
+        <!-- CHILD, age 2 (on mom's lap, cochlear implant on her left ear) -->
+        <ellipse cx="372" cy="332" rx="14" ry="11" fill="#F2D27A"/>
+        <ellipse cx="400" cy="332" rx="14" ry="11" fill="#F2D27A"/>
+        <rect x="360" y="272" width="52" height="60" rx="20" fill="#F2D27A"/>
+        <ellipse cx="360" cy="294" rx="8" ry="14" fill="#F2D27A"/>
+        <ellipse cx="412" cy="294" rx="8" ry="14" fill="#F2D27A"/>
+        <circle cx="386" cy="245" r="29" fill="#F6D5BC"/>
+        <path d="M358 240 C360 206 412 206 414 240 C404 226 394 222 386 224 C376 222 366 228 358 240 Z" fill="#3B2A20"/>
+        <path d="M384 214 c-2 -10 8 -14 10 -6" fill="none" stroke-width="3"/>
+        <ellipse cx="415" cy="248" rx="6" ry="9" fill="#F6D5BC"/>
+        <!-- implant: processor behind the ear + coil on the head -->
+        <path d="M404 218 C414 216 420 222 421 232" fill="none" stroke="#111" stroke-width="3"/>
+        <path d="M413 238 C418 230 426 231 428 238" fill="none" stroke-width="4"/>
+        <rect x="421" y="236" width="12" height="34" rx="6" fill="#0E7C86" stroke-width="3"/>
+        <circle cx="427" cy="246" r="2" fill="#fff" stroke="none"/>
+        <circle cx="400" cy="214" r="10" fill="#0E7C86" stroke-width="3"/>
+        <circle cx="400" cy="214" r="3.5" fill="#111" stroke="none"/>
+        <circle cx="377" cy="246" r="3.5" fill="#111" stroke="none"/>
+        <circle cx="395" cy="246" r="3.5" fill="#111" stroke="none"/>
+        <circle cx="386" cy="260" r="3.5" fill="none" stroke-width="2.5"/>
+        <!-- mom's hands on top -->
+        <circle cx="352" cy="313" r="9" fill="#F2CDAE"/>
+        <circle cx="416" cy="312" r="9" fill="#F2CDAE"/>
+      </g>
+    </symbol>
+  </defs>
+
+  <!-- page -->
+  <rect width="2400" height="1200" fill="#fff"/>
+
+  <!-- ===== column headers (ages) ===== -->
+  <g class="label" text-anchor="middle">
+    <text class="age" x="383.5"  y="72">Age 2 <tspan class="age-sub">· just got the implant</tspan></text>
+    <text class="age" x="954.5"  y="72">Age 4</text>
+    <text class="age" x="1525.5" y="72">Age 8</text>
+    <text class="age" x="2096.5" y="72">Age 16</text>
+  </g>
+
+  <!-- ===== row labels ===== -->
+  <g class="label">
+    <rect x="38" y="110" width="56" height="515" rx="6" fill="#555"/>
+    <text class="row" transform="translate(75 367.5) rotate(-90)" text-anchor="middle">WITHOUT SIGN</text>
+    <rect x="38" y="655" width="56" height="515" rx="6" fill="#B9472A"/>
+    <text class="row" transform="translate(75 912.5) rotate(-90)" text-anchor="middle">WITH SIGN</text>
+  </g>
+
+  <!-- ===== ROW A: without sign ===== -->
+  <g id="A1" transform="translate(110 110)">
+    <g clip-path="url(#panel-clip)">
+      <rect class="bg-a" width="547" height="515"/>
+      <g id="art-A1"><use href="#scene-hospital" width="547" height="515"/></g>
+    </g>
+    <rect class="frame" width="547" height="515" rx="6"/>
+  </g>
+  <g id="A2" transform="translate(681 110)">
+    <g clip-path="url(#panel-clip)">
+      <rect class="bg-a" width="547" height="515"/>
+      <g id="art-A2"><use href="#scene-therapy" width="547" height="515"/></g>
+    </g>
+    <rect class="frame" width="547" height="515" rx="6"/>
+  </g>
+  <g id="A3" transform="translate(1252 110)">
+    <g clip-path="url(#panel-clip)">
+      <rect class="bg-a" width="547" height="515"/>
+      <g id="art-A3"><use href="#scene-lessons-8" width="547" height="515"/></g>
+    </g>
+    <rect class="frame" width="547" height="515" rx="6"/>
+  </g>
+  <g id="A4" transform="translate(1823 110)">
+    <g clip-path="url(#panel-clip)">
+      <rect class="bg-a" width="547" height="515"/>
+      <g id="art-A4"><use href="#scene-reading-test" width="547" height="515"/></g>
+    </g>
+    <rect class="frame" width="547" height="515" rx="6"/>
+  </g>
+
+  <!-- ===== ROW B: with sign ===== -->
+  <g id="B1" transform="translate(110 655)">
+    <g clip-path="url(#panel-clip)">
+      <rect class="bg-b" width="547" height="515"/>
+      <g id="art-B1"><use href="#scene-hospital" width="547" height="515"/></g>
+    </g>
+    <rect class="frame" width="547" height="515" rx="6"/>
+  </g>
+  <g id="B2" transform="translate(681 655)">
+    <g clip-path="url(#panel-clip)">
+      <rect class="bg-b" width="547" height="515"/>
+      <g id="art-B2"><use href="#scene-home-4" width="547" height="515"/></g>
+    </g>
+    <rect class="frame" width="547" height="515" rx="6"/>
+  </g>
+  <g id="B3" transform="translate(1252 655)">
+    <g clip-path="url(#panel-clip)">
+      <rect class="bg-b" width="547" height="515"/>
+      <g id="art-B3"><use href="#scene-classroom" width="547" height="515"/></g>
+    </g>
+    <rect class="frame" width="547" height="515" rx="6"/>
+  </g>
+  <g id="B4" transform="translate(1823 655)">
+    <g clip-path="url(#panel-clip)">
+      <rect class="bg-b" width="547" height="515"/>
+      <g id="art-B4"><use href="#scene-imo" width="547" height="515"/></g>
+    </g>
+    <rect class="frame" width="547" height="515" rx="6"/>
+  </g>
+
+  <!-- ===== panel tags (top-left of each panel, so the caption can refer to them) ===== -->
+  <g class="label">
+    <g transform="translate(110 110)"><rect x="3" y="3" width="64" height="44" rx="4" fill="#fff" stroke="#111" stroke-width="3"/><text class="tag" x="35" y="35" text-anchor="middle">A1</text></g>
+    <g transform="translate(681 110)"><rect x="3" y="3" width="64" height="44" rx="4" fill="#fff" stroke="#111" stroke-width="3"/><text class="tag" x="35" y="35" text-anchor="middle">A2</text></g>
+    <g transform="translate(1252 110)"><rect x="3" y="3" width="64" height="44" rx="4" fill="#fff" stroke="#111" stroke-width="3"/><text class="tag" x="35" y="35" text-anchor="middle">A3</text></g>
+    <g transform="translate(1823 110)"><rect x="3" y="3" width="64" height="44" rx="4" fill="#fff" stroke="#111" stroke-width="3"/><text class="tag" x="35" y="35" text-anchor="middle">A4</text></g>
+    <g transform="translate(110 655)"><rect x="3" y="3" width="64" height="44" rx="4" fill="#fff" stroke="#111" stroke-width="3"/><text class="tag" x="35" y="35" text-anchor="middle">B1</text></g>
+    <g transform="translate(681 655)"><rect x="3" y="3" width="64" height="44" rx="4" fill="#fff" stroke="#111" stroke-width="3"/><text class="tag" x="35" y="35" text-anchor="middle">B2</text></g>
+    <g transform="translate(1252 655)"><rect x="3" y="3" width="64" height="44" rx="4" fill="#fff" stroke="#111" stroke-width="3"/><text class="tag" x="35" y="35" text-anchor="middle">B3</text></g>
+    <g transform="translate(1823 655)"><rect x="3" y="3" width="64" height="44" rx="4" fill="#fff" stroke="#111" stroke-width="3"/><text class="tag" x="35" y="35" text-anchor="middle">B4</text></g>
+  </g>
+</svg>

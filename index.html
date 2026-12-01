@@ -157,6 +157,7 @@
 
   /* ---------- cards ---------- */
   .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; flex: 1; align-content: start; }
+  .cards.two { grid-template-columns: repeat(2, 1fr); }
   .card {
     background: #fff; border: 2px solid var(--line); border-radius: 20px;
     padding: 28px 28px 30px; border-top: 8px solid var(--teal);
@@ -376,8 +377,8 @@
       <div class="kicker"><span class="dot"></span>02 · Don't wait and see - the comic</div>
       <figure class="comic">
         <div class="comic-frame">
-          <!-- Swap the placeholder for: <img src="comic.png" alt="Describe the comic"> -->
-          <div class="placeholder">Comic strip goes here (2:1)</div>
+          <!-- Linked to the SVG, so new art shows up here as soon as comic/comic.svg is saved -->
+          <img src="comic/comic.svg" alt="Eight-panel comic comparing two childhoods of a girl with a cochlear implant: without sign language (top row) and with it (bottom row), at ages 2, 4, 8 and 16.">
         </div>
         <figcaption>Don't wait and see ... </figcaption>
       </figure>
@@ -403,7 +404,7 @@
     <section class="slide layout-cards">
       <div class="kicker"><span class="dot"></span>04 · Accessibility</div>
       <h2>Accommodations in this work</h2>
-      <div class="cards">
+      <div class="cards two">
         <div class="card">
           <span class="icon" aria-hidden="true">🖼️</span>
           <h3>Alt text</h3>
@@ -422,21 +423,11 @@
             <li>Non-English audience - easier to translate this than comic</li>
           </ul>
         </div>
-        <div class="card sign">
-          <span class="icon" aria-hidden="true">🤟</span>
-          <h3>English translations of signs</h3>
-          <p>Every signed line, written out</p>
-          <ul class="helps">
-            <li>Hearing readers who don’t know ASL</li>
-            <li>Screen reader users - ASL can't be "read aloud"</li>
-          </ul>
-        </div>
       </div>
       <aside class="notes">
         <ul>
           <li><strong>Alt text:</strong> screen readers read it aloud in place of the image. DeafBlind people reading on a braille display can’t use the images or audio, so for a comic about Deaf kids the text is their only way in. Also covers images that don’t load on a slow connection.</li>
           <li><strong>Panel-by-panel description:</strong> the whole story in one place instead of image by image. Helps people with cognitive or learning disabilities who find a busy comic layout hard to follow, and people who don’t read English well, since caption text can go through a translation tool and text inside an image usually can’t.</li>
-          <li><strong>Translations of signed lines:</strong> most of the audience is hearing and doesn’t know ASL, so without translations they’d miss the most important lines, including the bedtime “I love you.” A drawn handshape also can’t be read aloud by a screen reader.</li>
         </ul>
       </aside>
     </section>
