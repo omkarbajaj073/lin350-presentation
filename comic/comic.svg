@@ -373,14 +373,14 @@
         <circle cx="159" cy="247" r="3.8" fill="#111" stroke="none"/>
         <path d="M143 263 q7 5 14 0" fill="none" stroke-width="3.5"/>
 
-        <!-- table + word card (eat / eaten) -->
+        <!-- table + word card (cat / cats) -->
         <rect x="215" y="330" width="190" height="16" rx="4" fill="#C9A46A"/>
         <rect x="225" y="346" width="12" height="96" fill="#C9A46A"/>
         <rect x="383" y="346" width="12" height="96" fill="#C9A46A"/>
         <rect x="262" y="262" width="62" height="68" rx="5" fill="#fff"/>
         <g class="label" fill="#111" stroke="none" text-anchor="middle">
-          <text x="293" y="286" font-size="16">eat</text>
-          <text x="293" y="322" font-size="16">eaten</text>
+          <text x="293" y="286" font-size="17">cat</text>
+          <text x="293" y="322" font-size="17">cats</text>
         </g>
         <path d="M293 292 V306 M287 300 L293 307 L299 300" fill="none" stroke-width="2.5"/>
 
@@ -408,9 +408,8 @@
         <!-- therapist's speech bubble: plain and clear this time -->
         <path d="M288 20 H506 Q532 20 532 46 V112 Q532 138 506 138 H434 L416 148 L404 138 H288 Q262 138 262 112 V46 Q262 20 288 20 Z" fill="#fff"/>
         <g class="label" fill="#111" stroke="none" font-size="22" text-anchor="middle">
-          <text x="397" y="60">“Eaten” is the past</text>
-          <text x="397" y="88">participle of “eat.”</text>
-          <text x="397" y="116">Now you try!</text>
+          <text x="397" y="70">One cat, two cats!</text>
+          <text x="397" y="104">Can you say “cats”?</text>
         </g>
       </g>
       <use href="#caption-language-lessons"/>
@@ -622,8 +621,8 @@
         <line x1="0" y1="440" x2="547" y2="440" stroke-width="3"/>
         <rect x="370" y="70" width="135" height="115" rx="4" fill="#DCE9F2"/>
         <path d="M437.5 70 V185 M370 127.5 H505" fill="none" stroke-width="3"/>
-        <rect x="212" y="84" width="58" height="58" rx="8" fill="#fff"/>
-        <path d="M241 96 V130 M224 113 H258" stroke="#C0504D" stroke-width="10" stroke-linecap="butt"/>
+        <rect x="198" y="152" width="54" height="54" rx="8" fill="#fff"/>
+        <path d="M225 163 V195 M209 179 H241" stroke="#C0504D" stroke-width="10" stroke-linecap="butt"/>
 
         <!-- hospital bed -->
         <rect x="490" y="250" width="22" height="215" rx="6" fill="#B8BEC6"/>
@@ -734,7 +733,14 @@
   <g id="A1" transform="translate(110 110)">
     <g clip-path="url(#panel-clip)">
       <rect class="bg-a" width="547" height="515"/>
-      <g id="art-A1"><use href="#scene-hospital" width="547" height="515"/></g>
+      <g id="art-A1"><use href="#scene-hospital" width="547" height="515"/>
+        <!-- doctor's speech bubble -->
+        <path d="M108 22 H500 Q524 22 524 46 V82 Q524 106 500 106 H164 L130 146 L138 106 H108 Q84 106 84 82 V46 Q84 22 108 22 Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+        <g class="label" font-size="23" fill="#111" text-anchor="middle">
+          <text x="304" y="56">Put her in speech therapy.</text>
+          <text x="304" y="86">Let’s wait and see…</text>
+        </g>
+      </g>
     </g>
     <rect class="frame" width="547" height="515" rx="6"/>
   </g>
@@ -764,7 +770,15 @@
   <g id="B1" transform="translate(110 655)">
     <g clip-path="url(#panel-clip)">
       <rect class="bg-b" width="547" height="515"/>
-      <g id="art-B1"><use href="#scene-hospital" width="547" height="515"/></g>
+      <g id="art-B1"><use href="#scene-hospital" width="547" height="515"/>
+        <!-- doctor's speech bubble -->
+        <path d="M108 14 H500 Q524 14 524 38 V104 Q524 128 500 128 H164 L130 146 L138 128 H108 Q84 128 84 104 V38 Q84 14 108 14 Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+        <g class="label" font-size="23" fill="#111" text-anchor="middle">
+          <text x="304" y="46">She should learn a sign language.</text>
+          <text x="304" y="76">She can also try out speech therapy</text>
+          <text x="304" y="106">and see how it goes.</text>
+        </g>
+      </g>
     </g>
     <rect class="frame" width="547" height="515" rx="6"/>
   </g>

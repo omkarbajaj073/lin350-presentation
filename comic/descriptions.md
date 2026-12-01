@@ -34,7 +34,7 @@ Read each row left to right to follow one path, or read each column top to botto
 
 ## Storyline
 
-Two versions of the same girl's childhood, side by side. At age two she gets a cochlear implant. In the top row, her family is told to wait and see and stick to speech: speech therapy is a blur at first, by eight her language lessons are only just starting to make sense, and at sixteen she can't make sense of a reading comprehension test. In the bottom row, her family signs with her from early on: at four she can tell her mom that therapy isn't working, at eight she is eagerly learning about the solar system at a Deaf school, and at sixteen she is competing at the USA Math Olympiad. The implant is the same in both rows; the difference is whether she had full access to a language.
+Two versions of the same girl's childhood, side by side. At age two she gets a cochlear implant, and the only thing that changes between the rows is the doctor's advice. In the top row, the doctor says to put her in speech therapy and wait and see: speech therapy is a blur at first, by eight her language lessons are only just starting to make sense, and at sixteen she can't make sense of a reading comprehension test. In the bottom row, the doctor says she should learn a sign language and try speech therapy too, and her family signs with her from early on: at four she can tell her mom that therapy isn't working, at eight she is eagerly learning about the solar system at a Deaf school, and at sixteen she is competing at the USA Math Olympiad. The implant is the same in both rows; the difference is whether she had full access to a language.
 
 ---
 
@@ -42,9 +42,9 @@ Two versions of the same girl's childhood, side by side. At age two she gets a c
 
 ### Age 2: just received the implant
 
-**A1 (without sign).** A hospital room. A doctor in a white coat stands holding a clipboard. Mom sits on the edge of a hospital bed with her two-year-old daughter on her lap. The girl has just received her cochlear implant. She looks around, wide-eyed and curious, while Mom smiles down at her. No one speaks.
+**A1 (without sign).** A hospital room. A doctor in a white coat stands holding a clipboard. Mom sits on the edge of a hospital bed with her two-year-old daughter on her lap. The girl has just received her cochlear implant. She looks around, wide-eyed and curious, while Mom smiles down at her. The doctor says: "Put her in speech therapy. Let's wait and see…"
 
-**B1 (with sign).** The same scene as A1: the hospital room, the doctor, and Mom holding her daughter with her new implant. Both paths start at exactly the same moment.
+**B1 (with sign).** The same scene as A1: the hospital room, the doctor, and Mom holding her daughter with her new implant. Only the doctor's advice is different. She says: "She should learn a sign language. She can also try out speech therapy and see how it goes."
 
 ### Age 4
 
@@ -54,7 +54,7 @@ Two versions of the same girl's childhood, side by side. At age two she gets a c
 
 ### Age 8
 
-**A3 (without sign).** A caption reads "LANGUAGE LESSONS". Four years later, at a language lesson. The girl, now eight, with a ponytail, sits with her hands in her lap and a small, hopeful smile. Her language tutor, an older man, leans over the table with a friendly smile, pointing at a word card that shows "eat" with an arrow down to "eaten". His speech bubble is clear: "'Eaten' is the past participle of 'eat.' Now you try!" Her thought bubble reads: "I think I'm starting to understand this language."
+**A3 (without sign).** A caption reads "LANGUAGE LESSONS". Four years later, at a language lesson. The girl, now eight, with a ponytail, sits with her hands in her lap and a small, hopeful smile. Her language tutor, an older man, leans over the table with a friendly smile, pointing at a word card that shows "cat" with an arrow down to "cats". His speech bubble is clear: "One cat, two cats! Can you say 'cats'?" Her thought bubble reads: "I think I'm starting to understand this language."
 
 **B3 (with sign).** A caption reads "DEAF SCHOOL". A classroom at a Deaf school. A blackboard shows a chalk diagram of the solar system: the sun on the left and the eight planets in a row along their orbits, under the heading "SOLAR SYSTEM". We see three children from behind, all eagerly raising their hands. In the middle is the girl, now eight, with her ponytail and her cochlear implant visible on the back of her head, her hand stretched up the highest. The classmate on the right wears a hearing aid. No one speaks.
 
@@ -78,11 +78,11 @@ For posting the comic as a single image. Keep it short; the full description is 
 
 | Panel | Alt text |
 |---|---|
-| A1 | Hospital room. A doctor holding a clipboard stands beside a smiling mom, who sits on a hospital bed holding her wide-eyed two-year-old daughter. The girl wears a new cochlear implant behind her ear. |
+| A1 | Hospital room. A doctor holding a clipboard stands beside a smiling mom, who sits on a hospital bed holding her wide-eyed two-year-old daughter. The girl wears a new cochlear implant behind her ear. The doctor says: "Put her in speech therapy. Let's wait and see…" |
 | A2 | Speech therapy. A frowning speech therapist leans across a table, pointing at a picture card of a ball. His speech bubble is blurry and unreadable. A four-year-old girl with a cochlear implant sits across from him, crying, with a thought bubble full of question marks. |
-| A3 | Language lessons. An eight-year-old girl with a cochlear implant sits with her hands in her lap, smiling slightly, across from a friendly older tutor who points at a word card. He says: "'Eaten' is the past participle of 'eat.' Now you try!" She thinks: "I think I'm starting to understand this language." |
+| A3 | Language lessons. An eight-year-old girl with a cochlear implant sits with her hands in her lap, smiling slightly, across from a friendly older tutor who points at a word card. He says: "One cat, two cats! Can you say 'cats'?" She thinks: "I think I'm starting to understand this language." |
 | A4 | Comprehension test. A sixteen-year-old girl with a cochlear implant sits at an exam desk holding her head, confused, thinking: "What does this mean?" |
-| B1 | Same scene as A1: in a hospital room, a doctor stands beside a mom holding her two-year-old daughter, who wears a new cochlear implant. |
+| B1 | Same scene as A1: in a hospital room, a doctor stands beside a mom holding her two-year-old daughter, who wears a new cochlear implant. The doctor says: "She should learn a sign language. She can also try out speech therapy and see how it goes." |
 | B2 | At home, a four-year-old girl with a cochlear implant signs to her mom: "I am not doing well in speech therapy. I can't hear well." Her mom, smiling on the couch, signs back: "I guess the implants don't work. That's ok." |
 | B3 | Deaf school. A classroom seen from behind three children, all raising their hands toward a blackboard with a chalk diagram of the solar system. The girl in the middle, eight years old, wears a cochlear implant and reaches the highest. |
 | B4 | USA Math Olympiad. A sixteen-year-old girl with a cochlear implant writes hard at an exam desk, sweating but focused, thinking: "Jensen's inequality… f(E[X]) ≤ E[f(X)] … what do I do now…" |
